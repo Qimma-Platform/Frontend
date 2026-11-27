@@ -5,6 +5,7 @@ import { HttpClient, HttpHeaders, HttpClientModule } from '@angular/common/http'
 import { Router, ActivatedRoute } from '@angular/router';
 import { LanguageService } from '../services/language.service';
 import { ThemeService } from '../services/theme.service';
+import { isTokenExpired, clearUserSession } from '../auth.guard';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import Chart from 'chart.js/auto';
 
@@ -2981,15 +2982,25 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
     // 2. Auth & Admin Role Check
     const token = localStorage.getItem('token');
     const role = localStorage.getItem('userRole');
-    if (!token) {
-      this.router.navigate(['/admin-portal/login'], { replaceUrl: true });
+    const roleStr = String(role || '').toLowerCase();
+
+    if (!token || isTokenExpired(token)) {
+      clearUserSession();
+      if (roleStr === '2' || roleStr === 'admin') {
+        this.router.navigate(['/admin-portal/login'], { replaceUrl: true });
+      } else {
+        this.router.navigate(['/login'], { replaceUrl: true });
+      }
       return;
     }
 
-    const roleStr = String(role).toLowerCase();
     if (roleStr !== '2' && roleStr !== 'admin') {
       this.showToast('Access Denied. Admin privileges required.', 'error');
-      this.router.navigate(['/login'], { replaceUrl: true });
+      if (roleStr === '1' || roleStr === 'teacher' || roleStr === 'instructor') {
+        this.router.navigate(['/teacher-dashboard'], { replaceUrl: true });
+      } else {
+        this.router.navigate(['/dashboard'], { replaceUrl: true });
+      }
       return;
     }
 
@@ -3103,9 +3114,14 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
   }
 
   logout() {
-    localStorage.removeItem('token');
-    localStorage.removeItem('userRole');
-    this.router.navigate(['/admin-portal/login'], { replaceUrl: true });
+    const role = localStorage.getItem('userRole');
+    const roleStr = String(role || '').toLowerCase();
+    clearUserSession();
+    if (roleStr === '2' || roleStr === 'admin') {
+      this.router.navigate(['/admin-portal/login'], { replaceUrl: true });
+    } else {
+      this.router.navigate(['/login'], { replaceUrl: true });
+    }
   }
 
   getErrorMessage(err: any, fallbackEn: string, fallbackAr: string): string {

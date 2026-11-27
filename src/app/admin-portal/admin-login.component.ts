@@ -5,6 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { Router, RouterModule } from '@angular/router';
 import { ThemeService } from '../services/theme.service';
 import { LanguageService } from '../services/language.service';
+import { isTokenExpired, clearUserSession } from '../auth.guard';
 
 @Component({
   selector: 'app-admin-login',
@@ -228,8 +229,10 @@ export class AdminLoginComponent implements OnInit {
     // If already logged in as Admin, redirect immediately
     const token = localStorage.getItem('token');
     const role = localStorage.getItem('userRole');
-    if (token && (role === '2' || role === 'Admin' || role?.toLowerCase() === 'admin')) {
+    if (token && !isTokenExpired(token) && (role === '2' || role === 'Admin' || role?.toLowerCase() === 'admin')) {
       this.router.navigate(['/admin-dashboard'], { replaceUrl: true });
+    } else if (token && isTokenExpired(token)) {
+      clearUserSession();
     }
   }
 

@@ -4,6 +4,7 @@ import { RouterModule, Router } from '@angular/router';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { LanguageService } from '../services/language.service';
 import { ThemeService } from '../services/theme.service';
+import { isTokenExpired, clearUserSession } from '../auth.guard';
 
 interface FeaturedCourse {
   id: number;
@@ -687,8 +688,14 @@ export class LandingPageComponent implements OnInit {
     });
 
     const token = localStorage.getItem('token');
-    this.userRole = localStorage.getItem('userRole');
-    this.isLoggedIn = !!token;
+    if (token && isTokenExpired(token)) {
+      clearUserSession();
+      this.userRole = null;
+      this.isLoggedIn = false;
+    } else {
+      this.userRole = localStorage.getItem('userRole');
+      this.isLoggedIn = !!token;
+    }
 
     this.loadRealCourses();
   }

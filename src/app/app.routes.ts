@@ -2,7 +2,7 @@ import { Routes } from '@angular/router';
 import { LoginComponent } from './login/login.component';
 import { StudentDashboardComponent } from './student-dashboard.component';
 import { ResetPasswordComponent } from './reset-password/reset-password.component';
-import { authGuard } from './auth.guard';
+import { authGuard, adminGuard } from './auth.guard';
 import { TeacherDashboardComponent } from './teacher-dashboard/teacher-dashboard.component';
 import { CourseCatalogComponent } from './course-catalog/course-catalog.component';
 import { CourseDetailsComponent } from './course-details/course-details.component';
@@ -26,7 +26,7 @@ export const routes: Routes = [
   { path: 'dashboard', component: StudentDashboardComponent, canActivate: [authGuard] },
   { path: 'student-dashboard', redirectTo: 'dashboard', pathMatch: 'full' },
   { path: 'teacher-dashboard', component: TeacherDashboardComponent, canActivate: [authGuard] },
-  { path: 'admin-dashboard', component: AdminDashboardComponent, canActivate: [authGuard] },
+  { path: 'admin-dashboard', component: AdminDashboardComponent, canActivate: [adminGuard] },
   { path: 'courses', component: CourseCatalogComponent, canActivate: [authGuard] },
   { path: 'reset-password', component: ResetPasswordComponent },
   { path: 'course/:id', component: CourseDetailsComponent, canActivate: [authGuard] },

@@ -5,6 +5,7 @@ import { HttpClient } from '@angular/common/http';
 import { Router, ActivatedRoute, RouterModule } from '@angular/router';
 import { LanguageService } from '../services/language.service';
 import { ThemeService } from '../services/theme.service';
+import { isTokenExpired, clearUserSession } from '../auth.guard';
 
 @Component({
   selector: 'app-login',
@@ -700,7 +701,7 @@ export class LoginComponent implements OnInit {
 
     // 1. Kick authenticated users back to their dashboard so they can't access login page.
     const token = localStorage.getItem('token');
-    if (token) {
+    if (token && !isTokenExpired(token)) {
        const role = localStorage.getItem('userRole');
        if (role === 'Teacher' || role === '1' || role === 'Instructor') {
           this.router.navigate(['/teacher-dashboard'], { replaceUrl: true });
@@ -710,6 +711,8 @@ export class LoginComponent implements OnInit {
           this.router.navigate(['/dashboard'], { replaceUrl: true });
        }
        return;
+    } else if (token && isTokenExpired(token)) {
+       clearUserSession();
     }
 
     // 2. Track URL Parameters for Tab / Mode sync

@@ -5640,6 +5640,8 @@ export class TeacherDashboardComponent implements OnInit {
   logout() {
     localStorage.removeItem('token');
     localStorage.removeItem('userRole');
+    localStorage.removeItem('adminName');
+    localStorage.removeItem('userEmail');
     this.router.navigate(['/login']);
   }
 }
