@@ -21,7 +21,6 @@ import { ThemeService } from './services/theme.service';
         <span class="text-sm font-bold tracking-wide">{{ message }}</span>
       </div>
 
-      <!-- Settings & Crop Modals -->
       <div *ngIf="showCropModal" class="fixed inset-0 z-[120] flex items-center justify-center bg-slate-900/80 backdrop-blur-sm px-4 animate-fade-in">
         <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 w-full max-w-lg shadow-2xl flex flex-col items-center">
           <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-6">{{ lang === 'ar' ? 'تعديل الصورة' : 'Crop Image' }}</h3>
@@ -59,7 +58,6 @@ import { ThemeService } from './services/theme.service';
         </div>
       </div>
 
-      <!-- UNSAVED CHANGES WARNING MODAL (Overlay above settings, Red warning style) -->
       <div *ngIf="showUnsavedModal" class="fixed inset-0 z-[120] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm px-4 animate-fade-in">
         <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 lg:p-8 shadow-2xl w-full max-w-sm transform transition-all animate-scale-in border border-rose-100 dark:border-rose-900/50">
           <div class="w-16 h-16 rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/50 flex items-center justify-center mx-auto mb-4 shadow-sm">
@@ -74,7 +72,6 @@ import { ThemeService } from './services/theme.service';
         </div>
       </div>
 
-      <!-- ACCOUNT SETTINGS MODAL (Matching Add New Schedule Event style) -->
       <div *ngIf="showSettingsModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 animate-fade-in">
         <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-lg w-full p-6 sm:p-8 animate-fade-in max-h-[90vh] overflow-y-auto">
           <div class="flex items-center justify-between mb-6">
@@ -160,20 +157,17 @@ import { ThemeService } from './services/theme.service';
         </div>
       </div>
 
-      <!-- Mobile Backdrop Overlay -->
       <div *ngIf="isMobileSidebarOpen" 
            (click)="isMobileSidebarOpen = false" 
            class="fixed inset-0 z-40 bg-slate-950/70 backdrop-blur-xs lg:hidden animate-fade-in cursor-pointer">
       </div>
 
-      <!-- SIDEBAR -->
       <aside class="dashboard-sidebar-drawer bg-[#130E35] text-white flex flex-col shrink-0 h-screen overflow-hidden"
              [ngClass]="[
                isMobileSidebarOpen ? 'drawer-open' : 'drawer-closed',
                isSidebarCollapsed ? 'lg:w-20' : 'lg:w-72'
              ]">
         
-        <!-- Brand Header -->
         <div class="h-20 flex items-center px-6 border-b border-white/10 gap-3 justify-between shrink-0">
           <div (click)="switchTab('dashboard')" class="flex items-center gap-3 overflow-hidden cursor-pointer hover:opacity-90 transition group" *ngIf="!isSidebarCollapsed || isMobileSidebarOpen" title="Qimma Dashboard">
             <img src="assets/images/qimma-round.jpg" alt="Qimma Logo" class="w-10 h-10 rounded-2xl object-cover shadow-lg shadow-indigo-500/30 shrink-0 border border-white/20">
@@ -182,7 +176,6 @@ import { ThemeService } from './services/theme.service';
               <p class="text-[10px] text-indigo-300 font-bold uppercase tracking-wider">{{ t[lang].studentPortal }}</p>
             </div>
           </div>
-          <!-- Desktop Toggle -->
           <button (click)="toggleSidebar()" 
                   class="hidden lg:flex w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 items-center justify-center text-slate-300 hover:text-white transition shrink-0"
                   [title]="isSidebarCollapsed ? (lang === 'ar' ? 'توسيع القائمة' : 'Expand Sidebar') : (lang === 'ar' ? 'طي القائمة' : 'Collapse Sidebar')">
@@ -191,7 +184,6 @@ import { ThemeService } from './services/theme.service';
               <path *ngIf="isSidebarCollapsed" d="M13 5l7 7-7 7M5 5l7 7-7 7"/>
             </svg>
           </button>
-          <!-- Mobile Close -->
           <button (click)="isMobileSidebarOpen = false" 
                   aria-label="Close menu"
                   class="lg:hidden w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-base font-bold shrink-0 transition cursor-pointer">
@@ -199,7 +191,6 @@ import { ThemeService } from './services/theme.service';
           </button>
         </div>
 
-        <!-- Student Profile Pill -->
         <div class="p-4 border-b border-white/10 shrink-0" *ngIf="!isSidebarCollapsed || isMobileSidebarOpen">
           <div class="p-3 rounded-2xl bg-white/5 border border-white/10 flex items-center gap-3">
             <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-500 flex items-center justify-center text-white shadow-md shrink-0 overflow-hidden font-bold">
@@ -216,7 +207,6 @@ import { ThemeService } from './services/theme.service';
           </div>
         </div>
 
-        <!-- Navigation Links -->
         <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto scrollbar-none">
           <button (click)="switchTab('dashboard')" 
                   [ngClass]="activeTab === 'dashboard' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' : 'text-slate-300 hover:bg-white/5 hover:text-white'"
@@ -296,7 +286,6 @@ import { ThemeService } from './services/theme.service';
           </button>
         </nav>
 
-        <!-- Bottom Actions -->
         <div class="p-4 border-t border-white/10 shrink-0">
           <button (click)="logout()" 
                   class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl bg-rose-500/10 hover:bg-rose-600 text-rose-300 hover:text-white font-bold text-xs transition"
@@ -312,7 +301,6 @@ import { ThemeService } from './services/theme.service';
         </div>
       </aside>
 
-      <!-- Main Content Wrapper -->
       <div class="flex-1 h-screen flex flex-col min-w-0 overflow-hidden bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
         <header class="h-20 bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 px-4 sm:px-6 lg:px-10 flex items-center justify-between shrink-0 shadow-sm z-10">
           <div class="flex items-center gap-2 sm:gap-3">
@@ -331,7 +319,6 @@ import { ThemeService } from './services/theme.service';
           </div>
 
           <div class="flex items-center gap-3">
-            <!-- Dark Mode Switcher in Header -->
             <button (click)="toggleDarkMode()" 
                     [title]="isDarkMode ? (lang === 'ar' ? 'الوضع النهاري' : 'Light Mode') : (lang === 'ar' ? 'الوضع الليلي' : 'Dark Mode')"
                     class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-amber-400 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center justify-center shadow-sm">
@@ -351,7 +338,6 @@ import { ThemeService } from './services/theme.service';
               </svg>
             </button>
 
-            <!-- Language Switcher in Header (Image 2) -->
             <button (click)="toggleLang()" 
                     class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-extrabold text-indigo-700 dark:text-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/40 hover:bg-indigo-100/50 dark:hover:bg-indigo-900/40 transition flex items-center gap-2">
               <svg class="w-4 h-4 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -362,7 +348,6 @@ import { ThemeService } from './services/theme.service';
               <span>{{ lang === 'ar' ? 'English' : 'العربية' }}</span>
             </button>
 
-            <!-- NOTIFICATION BELL (Image 2 & 3) -->
             <div class="relative notification-container">
               <button (click)="toggleNotifications()" 
                       class="relative p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-indigo-600 dark:hover:text-indigo-400 transition flex items-center justify-center">
@@ -376,7 +361,6 @@ import { ThemeService } from './services/theme.service';
                 </span>
               </button>
 
-              <!-- Notifications Dropdown Panel (Image 3) -->
               <div *ngIf="showNotificationsDropdown" 
                    class="absolute ltr:right-0 rtl:left-0 mt-3 w-80 sm:w-96 bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/80 dark:border-slate-800 z-50 overflow-hidden animate-fade-in"
                    [dir]="lang === 'ar' ? 'rtl' : 'ltr'">
@@ -419,42 +403,35 @@ import { ThemeService } from './services/theme.service';
                            'bg-indigo-100 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-400': getNotificationType(notif.message) === 'SCHEDULE',
                            'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300': getNotificationType(notif.message) === 'SYSTEM'
                          }">
-                      <!-- Paid Enrollment Icon (Credit Card / Money) -->
                       <svg *ngIf="getNotificationType(notif.message) === 'ENROLLMENT_PAID'" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <rect x="2" y="5" width="20" height="14" rx="2"></rect>
                         <line x1="2" y1="10" x2="22" y2="10"></line>
                       </svg>
-                      <!-- Lesson / Course Content Icon (Book) -->
                       <svg *ngIf="getNotificationType(notif.message) === 'ENROLLMENT' || getNotificationType(notif.message) === 'LESSON'" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
                         <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
                       </svg>
-                      <!-- User Icon (User Plus) -->
                       <svg *ngIf="getNotificationType(notif.message) === 'NEW_USER' || getNotificationType(notif.message) === 'NEW_INSTRUCTOR' || getNotificationType(notif.message) === 'NEW_STUDENT'" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                         <circle cx="8.5" cy="7" r="4"></circle>
                         <line x1="20" y1="8" x2="20" y2="14"></line>
                         <line x1="23" y1="11" x2="17" y2="11"></line>
                       </svg>
-                      <!-- Quiz / Exam / Assignment Icon (Clipboard / Task) -->
                       <svg *ngIf="getNotificationType(notif.message) === 'ASSIGNMENT' || getNotificationType(notif.message) === 'QUIZ'" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
                         <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
                         <polyline points="9 14 11 16 15 11"></polyline>
                       </svg>
-                      <!-- Live Broadcast Icon (Video) -->
                       <svg *ngIf="getNotificationType(notif.message) === 'LIVE'" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <polygon points="23 7 16 12 23 17 23 7"></polygon>
                         <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
                       </svg>
-                      <!-- Schedule Icon (Calendar) -->
                       <svg *ngIf="getNotificationType(notif.message) === 'SCHEDULE'" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                         <line x1="16" y1="2" x2="16" y2="6"></line>
                         <line x1="8" y1="2" x2="8" y2="6"></line>
                         <line x1="3" y1="10" x2="21" y2="10"></line>
                       </svg>
-                      <!-- System / Default Icon (Bell) -->
                       <svg *ngIf="getNotificationType(notif.message) === 'SYSTEM'" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
                         <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
@@ -482,10 +459,8 @@ import { ThemeService } from './services/theme.service';
               </div>
             </div>
 
-            <!-- Vertical Separator (Image 2) -->
             <div class="h-6 w-px bg-slate-200 dark:bg-slate-700"></div>
 
-            <!-- Student Profile Indicator in Header (Image 2) -->
             <div class="flex items-center gap-3 pl-2 cursor-pointer" (click)="openSettings()" [ngClass]="lang === 'ar' ? 'pr-2 pl-0 border-r border-slate-200 dark:border-slate-700' : 'pl-2 border-l border-slate-200 dark:border-slate-700'">
               <div class="w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 flex items-center justify-center font-bold text-sm border border-indigo-200 dark:border-indigo-800/60 overflow-hidden shadow-xs">
                 <img *ngIf="userData?.profileImage" [src]="'https://qimma.runasp.net' + userData.profileImage" class="w-full h-full object-cover">
@@ -500,14 +475,12 @@ import { ThemeService } from './services/theme.service';
         </header>
         <main class="flex-1 overflow-y-auto p-6 lg:p-8 space-y-6" [ngClass]="{'!p-0': activeTab === 'teacherProfile'}">
           
-          <!-- DASHBOARD TAB -->
           <ng-container *ngIf="activeTab === 'dashboard'">
             <div>
               <h1 class="text-2xl lg:text-3xl font-extrabold text-slate-900 dark:text-white">{{ t[lang].welcome }}, {{ userData?.username || 'Student' }} 👋</h1>
               <p class="text-slate-500 dark:text-slate-400 mt-1">{{ t[lang].streak }}</p>
             </div>
 
-            <!-- Top Row Metrics -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               
               <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between">
@@ -577,14 +550,12 @@ import { ThemeService } from './services/theme.service';
               </div>
             </div>
 
-            <!-- Active Courses Section -->
             <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm p-6 space-y-6">
               <div class="flex items-center justify-between">
                 <h2 class="font-bold text-xl text-slate-900 dark:text-white">{{ t[lang].myActiveCourses }}</h2>
                 <a (click)="switchTab('browse')" class="text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-indigo-300 cursor-pointer">{{ t[lang].browseMore }}</a>
               </div>
 
-              <!-- Skeleton Loader for Courses -->
               <div *ngIf="isLoading" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                 <div *ngFor="let i of [1,2,3,4]; trackBy: trackById" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm animate-pulse flex flex-col h-[280px]">
                   <div class="h-32 bg-slate-200 dark:bg-slate-800 w-full"></div>
@@ -596,7 +567,6 @@ import { ThemeService } from './services/theme.service';
                 </div>
               </div>
 
-              <!-- Actual Course Data -->
               <div *ngIf="!isLoading && myCourses.length > 0" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
                 <div *ngFor="let course of filteredMyCourses; trackBy: trackById" (click)="openCourse(course.id)" class="bg-white dark:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-700/80 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col group cursor-pointer">
                   <div class="h-32 bg-slate-100 dark:bg-slate-800 flex items-center justify-center overflow-hidden relative">
@@ -626,7 +596,6 @@ import { ThemeService } from './services/theme.service';
                 </div>
               </div>
               
-              <!-- EMPTY STATE: NO COURSES ENROLLED YET -->
               <div *ngIf="myCourses.length === 0 && !isLoading" class="col-span-full py-12 text-center bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-300 dark:border-slate-800 animate-fade-in mt-4">
                  <span class="text-5xl block mb-4">📚</span>
                  <p class="text-slate-500 dark:text-slate-400 font-semibold text-lg">{{ t[lang].noCourses }}</p>
@@ -645,7 +614,6 @@ import { ThemeService } from './services/theme.service';
                 <p class="text-slate-500 dark:text-slate-400 text-sm mt-1">{{ t[lang].browseTeachersDesc }}</p>
               </div>
 
-              <!-- Search input for Teachers -->
               <div class="relative w-full sm:w-80">
                 <span class="absolute top-1/2 -translate-y-1/2 rtl:right-3.5 ltr:left-3.5 text-slate-400 dark:text-slate-500">
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
@@ -680,7 +648,6 @@ import { ThemeService } from './services/theme.service';
           </ng-container>
 
           <ng-container *ngIf="activeTab === 'schedule'">
-            <!-- Calendar Top Bar -->
             <div class="mb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
               <div>
                 <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2.5">
@@ -690,7 +657,6 @@ import { ThemeService } from './services/theme.service';
                 <p class="text-slate-500 dark:text-slate-400 text-sm mt-1">{{ lang === 'ar' ? 'مواعيد البث المباشر والاختبارات ومواعيد التسليم لكورساتك.' : 'Upcoming live sessions, deadlines, and discussions for your courses.' }}</p>
               </div>
 
-              <!-- Search inside calendar -->
               <div class="relative w-full md:w-72">
                 <span class="absolute top-1/2 -translate-y-1/2 rtl:right-3.5 ltr:left-3.5 text-slate-400 dark:text-slate-500">
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
@@ -699,10 +665,8 @@ import { ThemeService } from './services/theme.service';
               </div>
             </div>
 
-            <!-- Calendar Container Card -->
             <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 lg:p-8 shadow-sm space-y-6">
               
-              <!-- Month Navigation & View Switcher Row (Mockup Style) + Capsule Filter (Image 1) -->
               <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <button (click)="prevCalendar()" class="w-9 h-9 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-200 font-bold transition shadow-sm">
@@ -728,7 +692,6 @@ import { ThemeService } from './services/theme.service';
                   </div>
                 </div>
 
-                <!-- Capsule Filter & Date Picker (Image 1) -->
                 <div class="flex flex-wrap items-center gap-2">
                   <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-2xl border border-slate-200/80 dark:border-slate-700">
                     <button (click)="setScheduleTimeframe('7days')" 
@@ -753,7 +716,6 @@ import { ThemeService } from './services/theme.service';
                     </button>
                   </div>
 
-                  <!-- Date Picker for Specific Day (Image 1) -->
                   <div class="flex items-center gap-2 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-700">
                     <svg class="w-4 h-4 text-slate-500 dark:text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                       <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
@@ -776,7 +738,6 @@ import { ThemeService } from './services/theme.service';
                 </div>
               </div>
 
-              <!-- Day Cards Horizontal Pills Row (Mockup Style) -->
               <div class="flex items-center gap-2.5 overflow-x-auto pb-2 scrollbar-none">
                 <div class="w-12 h-14 rounded-2xl bg-slate-50 dark:bg-slate-800 flex items-center justify-center text-slate-400 dark:text-slate-500 border border-slate-200 dark:border-slate-700 shrink-0">
                   <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
@@ -792,13 +753,11 @@ import { ThemeService } from './services/theme.service';
                 </div>
               </div>
 
-              <!-- Main Calendar Board -->
               <div *ngIf="isLoading" class="py-12 animate-pulse space-y-4">
                 <div *ngFor="let i of [1,2,3]; trackBy: trackById" class="h-20 bg-slate-100 dark:bg-slate-800 rounded-2xl"></div>
               </div>
 
               <div *ngIf="!isLoading">
-                <!-- WEEK VIEW: Pastel Event Cards matching mockup -->
                 <div *ngIf="calendarView === 'week'" class="space-y-4 pt-2">
                   <div class="flex items-center justify-between">
                     <h3 class="font-extrabold text-sm text-slate-700 dark:text-slate-200">
@@ -855,7 +814,6 @@ import { ThemeService } from './services/theme.service';
                   </div>
                 </div>
 
-                <!-- MONTH VIEW GRID -->
                 <div *ngIf="calendarView === 'month'" class="pt-2">
                   <div class="grid grid-cols-7 gap-2 mb-2 text-center text-xs font-bold text-slate-400 dark:text-slate-500">
                     <div>{{ lang === 'ar' ? 'أحد' : 'Sun' }}</div>
@@ -887,7 +845,6 @@ import { ThemeService } from './services/theme.service';
                     </ng-container>
                   </div>
 
-                  <!-- SELECTED DAY EVENTS IN MONTH VIEW -->
                   <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 animate-fade-in">
                     <div class="flex items-center justify-between mb-4">
                       <h3 class="font-extrabold text-sm text-slate-800 dark:text-slate-200 flex items-center gap-2">
@@ -960,7 +917,6 @@ import { ThemeService } from './services/theme.service';
                 <p class="text-slate-500 dark:text-slate-400 text-sm mt-1">{{ lang === 'ar' ? 'تابع واجباتك وأرسل الحلول لمعلمك في المواعيد المحددة.' : 'Track your pending assignments and submit solutions.' }}</p>
               </div>
 
-              <!-- Search input for Assignments -->
               <div class="relative w-full sm:w-80">
                 <span class="absolute top-1/2 -translate-y-1/2 rtl:right-3.5 ltr:left-3.5 text-slate-400 dark:text-slate-500">
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
@@ -969,7 +925,6 @@ import { ThemeService } from './services/theme.service';
               </div>
             </div>
 
-            <!-- Categories Buttons with Count Badges (Req 1) -->
             <div class="flex flex-wrap items-center gap-3 p-1.5 bg-slate-100 dark:bg-slate-800/80 rounded-2xl w-fit mb-8 border border-slate-200 dark:border-slate-700">
               <button (click)="selectedAssignmentCategory = 'pending'"
                       [ngClass]="selectedAssignmentCategory === 'pending' ? 'bg-[#130E35] dark:bg-indigo-600 text-white shadow-md' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white/50 dark:hover:bg-slate-700/50'"
@@ -1002,7 +957,6 @@ import { ThemeService } from './services/theme.service';
               </button>
             </div>
 
-            <!-- PENDING ASSIGNMENTS CATEGORY -->
             <div *ngIf="selectedAssignmentCategory === 'pending'" class="space-y-4 animate-fade-in">
               <div *ngFor="let task of filteredPendingAssignments; trackBy: trackById" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-indigo-300 dark:hover:border-indigo-600 transition group">
                 <div class="flex-1">
@@ -1030,7 +984,6 @@ import { ThemeService } from './services/theme.service';
               </div>
             </div>
 
-            <!-- MISSED ASSIGNMENTS CATEGORY -->
             <div *ngIf="selectedAssignmentCategory === 'missed'" class="space-y-4 animate-fade-in">
               <div *ngFor="let task of filteredMissedAssignments; trackBy: trackById" class="bg-rose-50/40 dark:bg-rose-950/20 p-5 rounded-2xl border border-rose-200/80 dark:border-rose-900/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="flex-1">
@@ -1061,7 +1014,6 @@ import { ThemeService } from './services/theme.service';
               </div>
             </div>
 
-            <!-- COMPLETED ASSIGNMENTS CATEGORY -->
             <div *ngIf="selectedAssignmentCategory === 'completed'" class="space-y-4 animate-fade-in">
               <div *ngFor="let task of filteredCompletedAssignments; trackBy: trackById" class="bg-slate-50 dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4 opacity-90 hover:opacity-100 transition">
                 <div class="flex-1">
@@ -1193,7 +1145,6 @@ import { ThemeService } from './services/theme.service';
 
           <ng-container *ngIf="activeTab === 'support'">
             <div class="space-y-8 animate-fade-in max-w-5xl mx-auto">
-              <!-- Hero Banner -->
               <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#130E35] via-indigo-900 to-indigo-800 p-8 lg:p-10 text-white shadow-xl">
                 <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
                 <div class="relative z-10 max-w-2xl">
@@ -1210,9 +1161,7 @@ import { ThemeService } from './services/theme.service';
                 </div>
               </div>
 
-              <!-- Contact Methods Cards -->
               <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Phone Hotline Card -->
                 <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition flex flex-col justify-between">
                   <div>
                     <div class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4">
@@ -1227,7 +1176,6 @@ import { ThemeService } from './services/theme.service';
                   </a>
                 </div>
 
-                <!-- WhatsApp Card -->
                 <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition flex flex-col justify-between">
                   <div>
                     <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
@@ -1242,7 +1190,6 @@ import { ThemeService } from './services/theme.service';
                   </a>
                 </div>
 
-                <!-- Working Hours Card -->
                 <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition flex flex-col justify-between">
                   <div>
                     <div class="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-4">
@@ -1260,7 +1207,6 @@ import { ThemeService } from './services/theme.service';
                 </div>
               </div>
 
-              <!-- Common Inquiries / FAQ Section -->
               <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 shadow-sm">
                 <h3 class="font-extrabold text-xl text-slate-900 dark:text-white mb-6 flex items-center gap-2">
                   <svg class="w-6 h-6 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
@@ -1524,7 +1470,6 @@ export class StudentDashboardComponent implements OnInit {
 
     this.langService.currentLang$.subscribe((l: any) => this.lang = l);
 
-    // --- BROWSER HISTORY SYNC ---
     this.route.queryParams.subscribe(params => {
       const tab = params['tab'] || 'dashboard';
       this.activeTab = tab as any;
@@ -1536,7 +1481,6 @@ export class StudentDashboardComponent implements OnInit {
         this.loadTeacherProfileData(params['teacherId']);
       }
     });
-    // ---------------------------
 
     this.fetchUserProfile();
     this.fetchMyCourses();
@@ -1873,7 +1817,6 @@ export class StudentDashboardComponent implements OnInit {
     const title = (notif.title || '').toLowerCase();
     const text = msg + ' ' + title;
 
-    // 1. LESSON NOTIFICATION -> Direct to CoursePlayer with target lessonId!
     if (type === 'NEW_LESSON' || text.includes('تم نشر درس جديد') || text.includes('new lesson')) {
       if (type === 'NEW_LESSON' && parts.length >= 4) {
         const lessonId = parts[1];
@@ -1883,7 +1826,6 @@ export class StudentDashboardComponent implements OnInit {
           return;
         }
       }
-      // Fallback for older text formats: find course by matching title
       const matched = this.myCourses.find(c => text.includes(c.title?.toLowerCase())) ||
                       this.allCourses.find(c => text.includes(c.title?.toLowerCase()));
       if (matched) {
@@ -1894,7 +1836,6 @@ export class StudentDashboardComponent implements OnInit {
       return;
     }
 
-    // COMPREHENSIVE COURSE EXAM NOTIFICATION -> Direct to Comprehensive Quiz Solver!
     if (type === 'NEW_COURSE_EXAM' || text.includes('اختبار شامل جديد') || text.includes('new course exam')) {
       const courseId = parts[2];
       if (courseId && !isNaN(Number(courseId))) {
@@ -1911,7 +1852,6 @@ export class StudentDashboardComponent implements OnInit {
       return;
     }
 
-    // 2. QUIZ NOTIFICATION -> Direct to Quiz Solver!
     if (type === 'NEW_QUIZ' || text.includes('تم نشر اختبار جديد') || text.includes('new quiz') || text.includes('كويز') || text.includes('quiz')) {
       if (type === 'NEW_QUIZ' && parts.length >= 4 && parts[3] && !isNaN(Number(parts[3]))) {
         const lessonId = parts[3];
@@ -1928,7 +1868,6 @@ export class StudentDashboardComponent implements OnInit {
       return;
     }
 
-    // 3. ASSIGNMENT NOTIFICATION -> Direct to Assignment Solver!
     if (type === 'NEW_ASSIGNMENT' || text.includes('واجب جديد') || text.includes('new assignment')) {
       const assignmentId = parts[4];
       if (assignmentId && !isNaN(Number(assignmentId))) {
@@ -1940,20 +1879,17 @@ export class StudentDashboardComponent implements OnInit {
       return;
     }
 
-    // 4. ASSIGNMENT GRADED -> Direct to Completed Assignments!
     if (type === 'ASSIGNMENT_GRADED' || text.includes('تم تقييم واجب') || text.includes('graded')) {
       this.switchTab('assignments');
       this.selectedAssignmentCategory = 'completed';
       return;
     }
 
-    // 5. SCHEDULE EVENT -> Direct to Schedule tab!
     if (type === 'NEW_SCHEDULE' || text.includes('new_schedule') || text.includes('schedule') || text.includes('موعد') || text.includes('حدث') || text.includes('event')) {
       this.switchTab('schedule');
       return;
     }
 
-    // 6. LIVE SESSION -> Open live link or go to schedule!
     if (text.includes('live') || text.includes('بث') || text.includes('مباشر')) {
       if (this.activeLiveSession?.meetUrl) {
         this.joinLiveSession();
@@ -1963,13 +1899,11 @@ export class StudentDashboardComponent implements OnInit {
       return;
     }
 
-    // 7. QUIZ FULLMARK / XP
     if (type === 'QUIZ_FULLMARK' || text.includes('نقطة') || text.includes('xp')) {
       this.switchTab('dashboard');
       return;
     }
 
-    // Default:
     this.switchTab('dashboard');
   }
 

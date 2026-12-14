@@ -1,20 +1,17 @@
 <div class="min-h-screen flex font-sans bg-[#F4F7FE] relative" [dir]="currentLang === 'ar' ? 'rtl' : 'ltr'">
 
-    <!-- زرار تغيير اللغة ثابت في أعلى اليمين دائماً بشكل شيك وصغير -->
     <div class="absolute top-6 ltr:right-6 rtl:left-6 z-50">
         <button (click)="toggleLanguage()" class="px-4 py-2 bg-white hover:bg-slate-100 text-slate-700 shadow-sm border border-slate-200 rounded-xl text-sm font-bold transition flex items-center gap-2 cursor-pointer">
             {{ content[currentLang].langSwitch }} 🌐
         </button>
     </div>
 
-    <!-- رسالة التنبيه (Toast) -->
     <div *ngIf="notification.message"
         class="fixed top-5 left-1/2 transform -translate-x-1/2 z-50 px-6 py-3 rounded-lg shadow-xl text-white font-bold transition-all duration-500 flex items-center gap-3 animate-fade-in"
         [ngClass]="notification.type === 'success' ? 'bg-green-500' : 'bg-red-500'">
         <span>{{ notification.message }}</span>
     </div>
 
-    <!-- القسم الأيسر: الجرافيك والتعريف بالمنصة -->
     <div class="hidden lg:flex w-5/12 bg-[#130E35] text-white flex-col justify-between p-12 relative overflow-hidden">
         <div
             class="absolute -top-20 -right-20 w-96 h-96 bg-indigo-600 rounded-full mix-blend-screen filter blur-[100px] opacity-30">
@@ -58,7 +55,6 @@
         </div>
     </div>
 
-    <!-- القسم الأيمن: الفورم (تسجيل دخول / حساب جديد) -->
     <div class="w-full lg:w-7/12 flex items-center justify-center p-6 relative">
 
         <div class="w-full max-w-md bg-white p-8 sm:p-10 rounded-3xl shadow-[0_10px_40px_rgba(0,0,0,0.08)]">
@@ -76,7 +72,6 @@
                 </button>
             </div>
 
-            <!-- نموذج تسجيل الدخول -->
             <form *ngIf="currentMode === 'login'" [formGroup]="loginForm" (ngSubmit)="onLoginSubmit()"
                 class="animate-fade-in">
                 <h2 class="text-3xl font-extrabold text-[#111827] mb-2">{{ content[currentLang].loginTitle }}</h2>
@@ -134,7 +129,6 @@
                 </p>
             </form>
 
-            <!-- نموذج إنشاء حساب -->
             <form *ngIf="currentMode === 'signup'" [formGroup]="signupForm" (ngSubmit)="onSignupSubmit()"
                 class="animate-fade-in">
                 <h2 class="text-3xl font-extrabold text-[#111827] mb-2">{{ content[currentLang].signupTitle }}</h2>
@@ -203,7 +197,6 @@
                 </p>
             </form>
 
-            <!-- نموذج استعادة كلمة المرور -->
             <form *ngIf="currentMode === 'forgot'" [formGroup]="forgotForm" (ngSubmit)="onForgotSubmit()"
                 class="animate-fade-in text-center">
                 <div class="w-20 h-20 bg-[#F4F7FE] rounded-full flex items-center justify-center mx-auto mb-6"><span

@@ -138,7 +138,6 @@ import { PaymentService } from '../services/payment.service';
             </div>
           </div>
 
-          <!-- COMPREHENSIVE COURSE EXAMS & ASSIGNMENTS CARD (Neatly displayed under lessons) -->
           <div *ngIf="comprehensiveQuiz || comprehensiveAssignment" class="bg-gradient-to-br from-indigo-50/80 via-purple-50/50 to-emerald-50/60 dark:from-indigo-950/40 dark:via-purple-950/30 dark:to-emerald-950/30 rounded-3xl p-6 border-2 border-indigo-200/70 dark:border-indigo-800/60 shadow-sm space-y-4 animate-fade-in">
             <div class="flex items-center gap-3">
               <div class="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20">
@@ -154,7 +153,6 @@ import { PaymentService } from '../services/payment.service';
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
-              <!-- Comprehensive Quiz Card -->
               <div *ngIf="comprehensiveQuiz" class="p-4 bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200 dark:border-emerald-800/80 shadow-sm flex flex-col justify-between gap-3">
                 <div class="flex items-start gap-3">
                   <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
@@ -193,7 +191,6 @@ import { PaymentService } from '../services/payment.service';
                 </div>
               </div>
 
-              <!-- Comprehensive Assignment Card -->
               <div *ngIf="comprehensiveAssignment" class="p-4 bg-white dark:bg-slate-900 rounded-2xl border border-purple-200 dark:border-purple-800/80 shadow-sm flex flex-col justify-between gap-3">
                 <div class="flex items-start gap-3">
                   <div class="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
@@ -251,7 +248,6 @@ import { PaymentService } from '../services/payment.service';
                 <textarea formControlName="description" rows="3" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm font-medium transition"></textarea>
               </div>
               
-              <!-- Video Link / URL Input -->
               <div class="space-y-2">
                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">
                   {{ lang === 'ar' ? 'رابط الفيديو (URL)' : 'Video Link (URL)' }}
@@ -284,7 +280,6 @@ import { PaymentService } from '../services/payment.service';
 
           <div *ngIf="!isTeacher" class="bg-white dark:bg-slate-900 rounded-3xl p-6 shadow-sm border border-slate-200 dark:border-slate-800 sticky top-6 text-center">
             
-            <!-- Already Enrolled View -->
             <ng-container *ngIf="isEnrolled">
               <div class="w-16 h-16 rounded-full bg-emerald-50 dark:bg-emerald-950/60 flex items-center justify-center mx-auto mb-4 text-emerald-600 dark:text-emerald-400 text-3xl">
                 ✓
@@ -301,7 +296,6 @@ import { PaymentService } from '../services/payment.service';
               </button>
             </ng-container>
 
-            <!-- Not Yet Enrolled View -->
             <ng-container *ngIf="!isEnrolled">
               <div class="w-16 h-16 rounded-full bg-indigo-50 dark:bg-indigo-950/60 flex items-center justify-center mx-auto mb-4">
                 <svg class="w-8 h-8 text-indigo-600 dark:text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -451,9 +445,6 @@ import { PaymentService } from '../services/payment.service';
         </div>
       </div>
 
-      <!-- ======================================================== -->
-      <!-- PAYMENT METHODS MODAL (InstaPay, Vodafone Cash, Paymob) -->
-      <!-- ======================================================== -->
       <div *ngIf="showPaymentModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4 animate-fade-in" (click)="closePaymentModal()">
         <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-lg w-full p-6 sm:p-8 animate-scale-in text-start" (click)="$event.stopPropagation()">
           
@@ -477,7 +468,6 @@ import { PaymentService } from '../services/payment.service';
             <button (click)="closePaymentModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-400 font-bold transition">✕</button>
           </div>
 
-          <!-- Method Selector Tabs -->
           <div class="grid grid-cols-3 gap-2 my-5 p-1 bg-slate-100 dark:bg-slate-800/80 rounded-2xl">
             <button (click)="selectedPaymentMethod = 'instapay'"
                     [ngClass]="selectedPaymentMethod === 'instapay' ? 'bg-white dark:bg-slate-900 text-purple-600 dark:text-purple-400 shadow-sm font-black' : 'text-slate-600 dark:text-slate-400 font-semibold'"
@@ -507,7 +497,6 @@ import { PaymentService } from '../services/payment.service';
             </button>
           </div>
 
-          <!-- Content: InstaPay -->
           <div *ngIf="selectedPaymentMethod === 'instapay'" class="space-y-4 animate-fade-in">
             <div class="p-4 rounded-2xl bg-purple-50 dark:bg-purple-950/40 border border-purple-200/70 dark:border-purple-900/50">
               <div class="flex items-center justify-between">
@@ -528,7 +517,6 @@ import { PaymentService } from '../services/payment.service';
               </div>
             </div>
 
-            <!-- Instructions -->
             <div class="space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
               <p class="font-bold text-slate-800 dark:text-slate-200">{{ lang === 'ar' ? 'تعليمات تفعيل الكورس:' : 'Activation Instructions:' }}</p>
               <div class="flex items-start gap-2.5 p-2 rounded-xl bg-slate-50 dark:bg-slate-800/50">
@@ -554,7 +542,6 @@ import { PaymentService } from '../services/payment.service';
             </a>
           </div>
 
-          <!-- Content: Vodafone Cash -->
           <div *ngIf="selectedPaymentMethod === 'vodafone'" class="space-y-4 animate-fade-in">
             <div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200/70 dark:border-rose-900/50">
               <div class="flex items-center justify-between">
@@ -575,7 +562,6 @@ import { PaymentService } from '../services/payment.service';
               </div>
             </div>
 
-            <!-- Instructions -->
             <div class="space-y-2.5 text-xs text-slate-600 dark:text-slate-300">
               <p class="font-bold text-slate-800 dark:text-slate-200">{{ lang === 'ar' ? 'تعليمات تفعيل الكورس:' : 'Activation Instructions:' }}</p>
               <div class="flex items-start gap-2.5 p-2 rounded-xl bg-slate-50 dark:bg-slate-800/50">
@@ -601,7 +587,6 @@ import { PaymentService } from '../services/payment.service';
             </a>
           </div>
 
-          <!-- Content: Paymob -->
           <div *ngIf="selectedPaymentMethod === 'paymob'" class="space-y-4 animate-fade-in">
             <div class="p-5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200/70 dark:border-indigo-900/50 text-center">
               <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center mx-auto mb-3 shadow-md shadow-indigo-600/30">
@@ -618,7 +603,6 @@ import { PaymentService } from '../services/payment.service';
               </p>
             </div>
 
-            <!-- Prominent Redirect Notice inside the modal -->
             <div *ngIf="isProcessingPayment" class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-bold flex items-center justify-center gap-2.5 animate-pulse shadow-sm">
               <span class="w-4 h-4 border-2 border-indigo-600 dark:border-indigo-400 border-t-transparent rounded-full animate-spin shrink-0"></span>
               <span>{{ lang === 'ar' ? 'جاري تحويلك لبوابة الدفع...' : 'Redirecting to payment gateway...' }}</span>

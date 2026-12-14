@@ -15,11 +15,9 @@ import { isTokenExpired, clearUserSession } from '../auth.guard';
     <div [dir]="currentLang === 'ar' ? 'rtl' : 'ltr'" 
          class="min-h-screen bg-slate-50 dark:bg-[#090b14] text-slate-900 dark:text-slate-100 flex flex-col justify-between p-4 sm:p-6 relative font-sans selection:bg-indigo-500 selection:text-white transition-colors duration-200">
       
-      <!-- Ambient Cyber Glows -->
       <div class="absolute -top-32 left-1/4 w-96 h-96 bg-indigo-500/10 dark:bg-indigo-600/15 rounded-full blur-[120px] pointer-events-none"></div>
       <div class="absolute -bottom-32 right-1/4 w-96 h-96 bg-purple-500/10 dark:bg-purple-600/15 rounded-full blur-[120px] pointer-events-none"></div>
 
-      <!-- Top Header -->
       <header class="w-full max-w-6xl mx-auto flex items-center justify-between py-2 z-20">
         <div class="flex items-center gap-3">
           <img src="assets/images/qimma-round.jpg" alt="Qimma Brand" 
@@ -39,7 +37,6 @@ import { isTokenExpired, clearUserSession } from '../auth.guard';
           </div>
         </div>
 
-        <!-- Controls: Theme & Language -->
         <div class="flex items-center gap-2">
           <button (click)="toggleTheme()" 
                   [title]="isDark ? 'Light Mode' : 'Dark Mode'"
@@ -72,7 +69,6 @@ import { isTokenExpired, clearUserSession } from '../auth.guard';
         </div>
       </header>
 
-      <!-- Toast Notification -->
       <div *ngIf="notification.message" 
            [ngClass]="{'bg-emerald-500 text-white shadow-emerald-500/30': notification.type === 'success', 'bg-rose-500 text-white shadow-rose-500/30': notification.type === 'error'}"
            class="fixed top-6 left-1/2 transform -translate-x-1/2 z-[100] px-6 py-3.5 rounded-2xl shadow-2xl text-sm font-bold flex items-center gap-3 animate-fade-in border border-white/10 backdrop-blur-md">
@@ -81,11 +77,9 @@ import { isTokenExpired, clearUserSession } from '../auth.guard';
         <span>{{ notification.message }}</span>
       </div>
 
-      <!-- Main Portal Box -->
       <main class="flex-1 flex items-center justify-center p-3 relative z-20">
         <div class="w-full max-w-[460px] bg-white dark:bg-[#121626]/90 backdrop-blur-xl border border-slate-200/80 dark:border-white/10 rounded-[2.5rem] shadow-2xl p-7 sm:p-10 animate-fade-in relative overflow-hidden">
           
-          <!-- Shield Security Icon -->
           <div class="w-16 h-16 rounded-2xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-100 dark:border-indigo-500/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto mb-5 shadow-inner">
             <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
@@ -103,7 +97,6 @@ import { isTokenExpired, clearUserSession } from '../auth.guard';
             </p>
           </div>
 
-          <!-- 1. LOGIN FORM -->
           <form *ngIf="mode === 'login'" [formGroup]="loginForm" (ngSubmit)="onLogin()" class="space-y-4">
             <div>
               <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
@@ -152,7 +145,6 @@ import { isTokenExpired, clearUserSession } from '../auth.guard';
             </button>
           </form>
 
-          <!-- 2. FORGOT PASSWORD FORM -->
           <form *ngIf="mode === 'forgot'" [formGroup]="forgotForm" (ngSubmit)="onForgot()" class="space-y-4">
             <div>
               <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
@@ -185,7 +177,6 @@ import { isTokenExpired, clearUserSession } from '../auth.guard';
         </div>
       </main>
 
-      <!-- Footer -->
       <footer class="w-full py-3 text-center text-xs text-slate-500 dark:text-slate-400 z-20">
         {{ currentLang === 'ar' ? 'منصة قِمَّـة • نظام إدارة التعليم المركزي المشفر' : 'Qimma Platform • Encrypted Central Admin Infrastructure' }}
       </footer>
@@ -226,7 +217,6 @@ export class AdminLoginComponent implements OnInit {
       this.currentLang = lang;
     });
 
-    // If already logged in as Admin, redirect immediately
     const token = localStorage.getItem('token');
     const role = localStorage.getItem('userRole');
     if (token && !isTokenExpired(token) && (role === '2' || role === 'Admin' || role?.toLowerCase() === 'admin')) {
@@ -265,7 +255,6 @@ export class AdminLoginComponent implements OnInit {
         this.isLoading = false;
         const role = String(res.role || '').toLowerCase();
         
-        // Strict admin verification
         if (role !== '2' && role !== 'admin') {
           this.showToast(
             this.currentLang === 'ar'
@@ -276,7 +265,6 @@ export class AdminLoginComponent implements OnInit {
           return;
         }
 
-        // Store tokens
         localStorage.setItem('token', res.token);
         localStorage.setItem('userRole', 'Admin');
         localStorage.setItem('adminName', res.username || 'System Administrator');

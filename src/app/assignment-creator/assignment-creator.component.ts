@@ -56,19 +56,16 @@ import { AssignmentService } from '../services/assignment.service';
             <button type="button" (click)="errorMessage = ''" class="text-rose-400 hover:text-rose-600 font-black">✕</button>
           </div>
 
-          <!-- Assignment Title -->
           <div>
             <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">{{ t[lang].assignmentTitle }}</label>
             <input type="text" [(ngModel)]="assignmentData.title" [placeholder]="t[lang].titlePlaceholder" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 dark:text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium text-sm">
           </div>
 
-          <!-- Due Date -->
           <div>
             <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">{{ t[lang].dueDate }}</label>
             <input type="datetime-local" [(ngModel)]="assignmentData.dueDate" [min]="minDate" (click)="$any($event.target).showPicker?.()" (keydown)="preventDateKeyboardTyping($event)" (input)="validateDueDate($event)" (change)="validateDueDate($event)" style="accent-color: #4f46e5 !important;" class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 dark:text-white rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium text-sm dir-ltr text-left accent-indigo-600">
           </div>
 
-          <!-- Questions -->
           <div *ngFor="let q of assignmentData.questions; let qIdx = index; trackBy: trackByIndex" class="p-5 border border-slate-200 dark:border-slate-800 rounded-2xl bg-slate-50/50 dark:bg-slate-800/40 space-y-4">
             <div class="flex items-center justify-between">
               <span class="font-bold text-slate-700 dark:text-slate-300 text-sm"># {{ qIdx + 1 }} - {{ t[lang].question }}</span>
@@ -80,7 +77,6 @@ import { AssignmentService } from '../services/assignment.service';
             <div class="space-y-3">
               <input type="text" [(ngModel)]="q.text" [name]="'q_text_' + qIdx" [placeholder]="t[lang].questionPlaceholder" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white dark:bg-slate-800 dark:text-white">
 
-              <!-- Question Type -->
               <div class="flex items-center gap-4">
                 <label class="text-xs font-bold text-slate-500 dark:text-slate-400">{{ t[lang].questionType }}</label>
                 <select [(ngModel)]="q.type" [name]="'q_type_' + qIdx" (ngModelChange)="onTypeChange(q)" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-sm bg-white dark:bg-slate-800 dark:text-white focus:outline-none">
@@ -90,7 +86,6 @@ import { AssignmentService } from '../services/assignment.service';
               </div>
             </div>
 
-            <!-- MCQ Options -->
             <div *ngIf="q.type === 'mcq'" class="space-y-2">
               <label class="text-xs font-bold text-slate-500 dark:text-slate-400">{{ t[lang].options }}</label>
               <div *ngFor="let opt of q.options; let oIdx = index; trackBy: trackByIndex" class="flex items-center gap-2">
@@ -99,7 +94,6 @@ import { AssignmentService } from '../services/assignment.service';
               </div>
             </div>
 
-            <!-- Written answer hint -->
             <div *ngIf="q.type === 'written'" class="p-3 bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/40 rounded-xl">
               <p class="text-xs text-indigo-600 dark:text-indigo-400 font-semibold">{{ t[lang].writtenHint }}</p>
             </div>
@@ -227,7 +221,6 @@ export class AssignmentCreatorComponent implements OnInit {
       this.loadExistingAssignment();
     });
 
-    // Try to get courseId from query params
     this.route.queryParams.subscribe(qp => {
       if (qp['courseId']) this.courseId = +qp['courseId'];
     });
@@ -283,7 +276,6 @@ export class AssignmentCreatorComponent implements OnInit {
   saveAssignment() {
     this.errorMessage = '';
 
-    // Validation
     if (!this.assignmentData.title || !this.assignmentData.title.trim()) {
       this.errorMessage = this.lang === 'ar' ? 'يرجى إدخال عنوان الواجب.' : 'Please enter the assignment title.';
       return;

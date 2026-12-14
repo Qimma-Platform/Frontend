@@ -12,7 +12,6 @@ import { LanguageService } from '../services/language.service';
   template: `
     <div class="min-h-screen bg-[#F4F7FE] dark:bg-[#0B0F19] text-slate-800 dark:text-slate-100 flex flex-col font-sans" [dir]="lang === 'ar' ? 'rtl' : 'ltr'">
       
-      <!-- رسالة نجاح أو خطأ -->
       <div *ngIf="message" [ngClass]="{'bg-emerald-500': messageType === 'success', 'bg-rose-500': messageType === 'error'}" class="fixed top-5 left-1/2 transform -translate-x-1/2 z-[60] px-6 py-3 rounded-xl shadow-xl text-white font-bold transition-all flex items-center gap-3">
         <span>{{ message }}</span>
       </div>
@@ -29,7 +28,6 @@ import { LanguageService } from '../services/language.service';
       <main class="flex-1 max-w-2xl w-full mx-auto p-6 lg:p-10">
         <div class="bg-white dark:bg-slate-900 rounded-3xl shadow-sm border border-slate-200 dark:border-slate-800 p-8 space-y-8">
           
-          <!-- قسم صورة البروفايل -->
           <div class="flex flex-col sm:flex-row items-center gap-6 pb-6 border-b border-slate-100 dark:border-slate-800">
             <div class="relative group">
               <img [src]="profileData.profileImage ? 'https://qimma.runasp.net' + profileData.profileImage : ('https://api.dicebear.com/7.x/avataaars/svg?seed=' + profileData.username)" class="w-24 h-24 rounded-full object-cover border-4 border-indigo-50 dark:border-slate-700 shadow-md">
@@ -46,7 +44,6 @@ import { LanguageService } from '../services/language.service';
             </div>
           </div>
 
-          <!-- نموذج تعديل البيانات -->
           <div class="space-y-4">
             <div>
               <label class="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">{{ t[lang].username }}</label>

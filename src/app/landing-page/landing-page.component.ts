@@ -26,13 +26,9 @@ interface FeaturedCourse {
   template: `
     <div [dir]="lang === 'ar' ? 'rtl' : 'ltr'" class="min-h-screen bg-slate-50 dark:bg-[#0B0F19] text-slate-900 dark:text-slate-100 font-sans transition-colors duration-300 selection:bg-indigo-600 selection:text-white">
       
-      <!-- ========================================== -->
-      <!-- 1. STICKY HEADER & NAVBAR WITH ACTIVE UNDERLINE -->
-      <!-- ========================================== -->
       <header class="sticky top-0 z-50 bg-white/90 dark:bg-[#0B0F19]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 transition-colors">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2">
           
-          <!-- Brand Logo -->
           <a routerLink="/" class="flex items-center gap-2.5 sm:gap-3 group cursor-pointer shrink-0">
             <img src="assets/images/qimma-round.jpg" alt="Qimma Logo" width="40" height="40"
                  class="w-9 h-9 sm:w-11 sm:h-11 rounded-2xl object-cover shadow-md shadow-indigo-600/20 group-hover:scale-105 transition-all duration-300 border border-indigo-200 dark:border-indigo-900/60 shrink-0">
@@ -51,7 +47,6 @@ interface FeaturedCourse {
             </div>
           </a>
 
-          <!-- Desktop Navigation Links with Active Underline (Req Z) -->
           <nav class="hidden lg:flex items-center gap-8 text-sm font-bold text-slate-600 dark:text-slate-300">
             <a href="#hero" 
                [ngClass]="activeSection === 'hero' ? 'border-b-2 border-indigo-600 text-indigo-600 dark:text-indigo-400 pb-1 font-black' : 'hover:text-indigo-600 dark:hover:text-indigo-400 pb-1'" 
@@ -75,10 +70,8 @@ interface FeaturedCourse {
             </a>
           </nav>
 
-          <!-- Controls: Dark Mode, Language, Auth -->
           <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
             
-            <!-- Dark Mode Toggle Button -->
             <button (click)="toggleTheme()" 
                     [attr.aria-label]="isDark ? 'Light mode' : 'Dark mode'"
                     [title]="isDark ? (lang === 'ar' ? 'الوضع النهاري' : 'Light Mode') : (lang === 'ar' ? 'الوضع الليلي' : 'Dark Mode')"
@@ -99,7 +92,6 @@ interface FeaturedCourse {
               </svg>
             </button>
 
-            <!-- Language Switcher Toggle -->
             <button (click)="toggleLanguage()" 
                     [attr.aria-label]="lang === 'ar' ? 'Switch to English' : 'التحويل للعربية'"
                     class="h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-xl border border-slate-200 dark:border-slate-800 text-xs font-extrabold text-indigo-700 dark:text-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/40 hover:bg-indigo-100/50 dark:hover:bg-indigo-900/40 transition flex items-center gap-1.5 cursor-pointer shrink-0">
@@ -112,7 +104,6 @@ interface FeaturedCourse {
               <span class="sm:hidden font-mono">{{ lang === 'ar' ? 'EN' : 'عربي' }}</span>
             </button>
 
-            <!-- Logged In / Guest CTAs -->
             <div *ngIf="isLoggedIn" class="flex items-center gap-2 shrink-0">
               <a [routerLink]="userDashboardRoute" 
                  class="h-9 sm:h-10 px-3 sm:px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md shadow-indigo-600/30 transition flex items-center gap-1.5 shrink-0 whitespace-nowrap">
@@ -138,7 +129,6 @@ interface FeaturedCourse {
               </a>
             </div>
 
-            <!-- Mobile Drawer Button -->
             <button (click)="mobileMenuOpen = !mobileMenuOpen" 
                     [attr.aria-label]="mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'"
                     class="lg:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center shrink-0 transition cursor-pointer">
@@ -150,7 +140,6 @@ interface FeaturedCourse {
           </div>
         </div>
 
-        <!-- Mobile Nav Menu -->
         <div *ngIf="mobileMenuOpen" class="lg:hidden border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0F19] px-6 py-5 space-y-4 text-sm font-bold animate-fade-in">
           <a (click)="mobileMenuOpen = false" href="#hero" class="block text-slate-700 dark:text-slate-300 hover:text-indigo-600">{{ lang === 'ar' ? 'الرئيسية' : 'Home' }}</a>
           <a (click)="mobileMenuOpen = false" href="#features" class="block text-slate-700 dark:text-slate-300 hover:text-indigo-600">{{ lang === 'ar' ? 'مميزات المنصة' : 'Features' }}</a>
@@ -167,18 +156,13 @@ interface FeaturedCourse {
         </div>
       </header>
 
-      <!-- ========================================== -->
-      <!-- 2. HERO SECTION (Req B & C)               -->
-      <!-- ========================================== -->
       <section id="hero" class="relative overflow-hidden pt-12 pb-16 lg:pt-20 lg:pb-24 border-b border-slate-200/80 dark:border-slate-800/80 bg-gradient-to-b from-slate-100/60 via-slate-50 to-white dark:from-[#0E1424] dark:via-[#0B0F19] dark:to-[#0B0F19]">
         
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
             
-            <!-- Left Text Content (Column 7) -->
             <div class="lg:col-span-7 space-y-6 text-center lg:text-start">
               
-              <!-- Announcement Badge -->
               <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800/80 text-indigo-700 dark:text-indigo-300 text-xs font-black shadow-xs">
                 <span class="flex h-2 w-2 relative">
                   <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
@@ -189,7 +173,6 @@ interface FeaturedCourse {
                 </span>
               </div>
 
-              <!-- Main Hero Heading (Req B) -->
               <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight leading-[1.25] text-slate-900 dark:text-white">
                 <span class="block text-slate-900 dark:text-slate-100">
                   {{ lang === 'ar' ? 'طريقك المباشر نحو' : 'Your direct path to the' }}
@@ -199,14 +182,12 @@ interface FeaturedCourse {
                 </span>
               </h1>
 
-              <!-- Subtitle Description (Req B exact copy) -->
               <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0 font-medium">
                 {{ lang === 'ar' 
                   ? 'منصة تعليمية متكاملة تجمعك بنخبة من أكفأ المعلمين، مع مسارات تدريبية تفاعلية، اختبارات ذكية، ونظام تحفيز رقمي بالنقاط لتصل إلى أهدافك بكل ثقة وسهولة. انطلق نحو مستقبلك بخطوات واثقة ومدروسة.' 
                   : 'An integrated educational platform connecting you with a select group of highly qualified instructors. Featuring interactive training paths, smart assessments, and a digital, points-based incentive system, it empowers you to reach your goals with confidence and ease.' }}
               </p>
 
-              <!-- Single CTA Button without arrow (Req C) -->
               <div class="pt-2 flex flex-col sm:flex-row items-center justify-center lg:justify-start">
                 <a [routerLink]="['/login']" [queryParams]="{ tab: 'signup' }" 
                    class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-base shadow-lg shadow-indigo-600/25 hover:shadow-indigo-600/40 transition-all text-center">
@@ -216,14 +197,11 @@ interface FeaturedCourse {
 
             </div>
 
-            <!-- Right Hero Card (Image Th & High Contrast Dark Mode Fix) -->
             <div class="lg:col-span-5 relative">
               <div class="relative mx-auto max-w-md lg:max-w-none">
                 
-                <!-- Main Showcase Card -->
                 <div class="relative bg-white dark:bg-[#111726] border border-slate-200 dark:border-slate-800 rounded-3xl p-6 shadow-xl space-y-6">
                   
-                  <!-- Top Banner Image -->
                   <div class="relative h-48 rounded-2xl overflow-hidden shadow-inner border border-slate-200/50 dark:border-slate-700/60">
                     <img src="assets/images/qimma-banner.jpg" alt="Qimma Platform" class="w-full h-full object-cover">
                     <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-transparent flex items-end p-4">
@@ -238,10 +216,8 @@ interface FeaturedCourse {
                     </div>
                   </div>
 
-                  <!-- 4 Feature Badges with High-Contrast Text (Fixing Dark Mode text legibility) -->
                   <div class="grid grid-cols-2 gap-3">
                     
-                    <!-- 1. Smart Quizzes -->
                     <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#182032] border border-slate-200/80 dark:border-slate-700/80 flex items-center gap-3">
                       <div class="w-10 h-10 rounded-xl bg-indigo-100 dark:bg-indigo-950/90 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
@@ -252,7 +228,6 @@ interface FeaturedCourse {
                       </div>
                     </div>
 
-                    <!-- 2. Leaderboard -->
                     <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#182032] border border-slate-200/80 dark:border-slate-700/80 flex items-center gap-3">
                       <div class="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-950/90 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.45 1-1 1H7c-.55 0-1-.45-1-1v-2.34"></path><path d="M18 14.66V17c0 .55-.45 1-1 1h-2c-.55 0-1-.45-1-1v-2.34"></path><path d="M6 4h12v6c0 3.31-2.69 6-6 6s-6-2.69-6-6V4z"></path></svg>
@@ -263,7 +238,6 @@ interface FeaturedCourse {
                       </div>
                     </div>
 
-                    <!-- 3. Top Educators -->
                     <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#182032] border border-slate-200/80 dark:border-slate-700/80 flex items-center gap-3">
                       <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950/90 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
@@ -274,7 +248,6 @@ interface FeaturedCourse {
                       </div>
                     </div>
 
-                    <!-- 4. Digital Wallet -->
                     <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#182032] border border-slate-200/80 dark:border-slate-700/80 flex items-center gap-3">
                       <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950/90 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
                         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
@@ -287,7 +260,6 @@ interface FeaturedCourse {
 
                   </div>
 
-                  <!-- Quick Enrollment CTA in card with high-contrast text -->
                   <div class="p-4 rounded-2xl bg-slate-100 dark:bg-[#1a2337] border border-slate-200 dark:border-slate-700 flex items-center justify-between">
                     <div>
                       <p class="text-xs font-black text-slate-900 dark:text-white">{{ lang === 'ar' ? 'خصم خاص للطلاب الجدد' : 'New Students Welcome Pack' }}</p>
@@ -307,9 +279,6 @@ interface FeaturedCourse {
         </div>
       </section>
 
-      <!-- ========================================== -->
-      <!-- 3. "EVERYTHING YOU NEED TO EXCEL" (Req D)  -->
-      <!-- ========================================== -->
       <section id="features" class="py-16 lg:py-24 bg-white dark:bg-[#0B0F19] border-b border-slate-200/80 dark:border-slate-800/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
@@ -327,10 +296,8 @@ interface FeaturedCourse {
             </p>
           </div>
 
-          <!-- Feature Cards Grid: Icon NEXT to text to save space (Req D) -->
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
             
-            <!-- Feature 1: Top-tier instructors -->
             <div class="p-6 rounded-3xl bg-slate-50 dark:bg-[#111726] border border-slate-200/80 dark:border-slate-800 hover:border-indigo-500/40 hover:shadow-md transition-all duration-300 flex items-start gap-4">
               <div class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200 dark:border-indigo-800 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0 shadow-xs">
                 <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -352,7 +319,6 @@ interface FeaturedCourse {
               </div>
             </div>
 
-            <!-- Feature 2: Interactive Assessments -->
             <div class="p-6 rounded-3xl bg-slate-50 dark:bg-[#111726] border border-slate-200/80 dark:border-slate-800 hover:border-purple-500/40 hover:shadow-md transition-all duration-300 flex items-start gap-4">
               <div class="w-12 h-12 rounded-2xl bg-purple-50 dark:bg-purple-950/70 border border-purple-200 dark:border-purple-800 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0 shadow-xs">
                 <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -375,7 +341,6 @@ interface FeaturedCourse {
               </div>
             </div>
 
-            <!-- Feature 3: XP Gamification -->
             <div class="p-6 rounded-3xl bg-slate-50 dark:bg-[#111726] border border-slate-200/80 dark:border-slate-800 hover:border-emerald-500/40 hover:shadow-md transition-all duration-300 flex items-start gap-4">
               <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 shadow-xs">
                 <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -394,7 +359,6 @@ interface FeaturedCourse {
               </div>
             </div>
 
-            <!-- Feature 4: Flexible Wallet -->
             <div class="p-6 rounded-3xl bg-slate-50 dark:bg-[#111726] border border-slate-200/80 dark:border-slate-800 hover:border-amber-500/40 hover:shadow-md transition-all duration-300 flex items-start gap-4">
               <div class="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950/70 border border-amber-200 dark:border-amber-800 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 shadow-xs">
                 <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -419,9 +383,6 @@ interface FeaturedCourse {
         </div>
       </section>
 
-      <!-- ========================================== -->
-      <!-- 4. "EXPLORE OUR MOST POPULAR COURSES" (Req E & S) -->
-      <!-- ========================================== -->
       <section id="courses" class="py-16 lg:py-24 bg-slate-50 dark:bg-[#0B0F19] border-b border-slate-200/80 dark:border-slate-800/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
@@ -449,20 +410,17 @@ interface FeaturedCourse {
             </div>
           </div>
 
-          <!-- Courses Grid: Exactly 4 courses, NO free/paid price indicator (Req E & S) -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <div *ngFor="let course of displayCourses" 
                  class="group bg-white dark:bg-[#111726] border border-slate-200/80 dark:border-slate-800 rounded-3xl overflow-hidden shadow-xs hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
               
               <div>
-                <!-- Cover Image (No price or free badge!) -->
                 <div class="relative h-44 bg-slate-100 dark:bg-slate-800 overflow-hidden">
                   <img [src]="getCoverImageUrl(course.coverImageUrl)" 
                        [alt]="course.title" 
                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                        (error)="handleImageError($event)">
                   
-                  <!-- Rating Badge -->
                   <div class="absolute top-3 rtl:left-3 ltr:right-3">
                     <span class="px-2.5 py-1 bg-slate-950/75 backdrop-blur-sm text-white text-xs font-black rounded-lg shadow-sm flex items-center gap-1">
                       <span class="text-amber-400">★</span>
@@ -470,7 +428,6 @@ interface FeaturedCourse {
                     </span>
                   </div>
 
-                  <!-- Category Tag -->
                   <div class="absolute bottom-3 rtl:right-3 ltr:left-3">
                     <span class="px-2.5 py-1 bg-slate-950/75 backdrop-blur-sm text-white text-[10px] font-bold rounded-md">
                       {{ course.category || (lang === 'ar' ? 'مسار تعليمي' : 'Course') }}
@@ -478,7 +435,6 @@ interface FeaturedCourse {
                   </div>
                 </div>
 
-                <!-- Course Info -->
                 <div class="p-5 space-y-3">
                   <h3 class="font-black text-slate-900 dark:text-white text-base leading-snug line-clamp-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
                     {{ course.title }}
@@ -490,7 +446,6 @@ interface FeaturedCourse {
                 </div>
               </div>
 
-              <!-- Footer Actions: View Course (Opens Details) & Subscribe (Routes to Signup) (Req E) -->
               <div class="p-5 pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center gap-2">
                 <button (click)="openCourseDetails(course)" 
                         class="flex-1 py-2 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition text-center cursor-pointer">
@@ -508,15 +463,11 @@ interface FeaturedCourse {
         </div>
       </section>
 
-      <!-- ========================================== -->
-      <!-- 5. FOOTER WITH FACEBOOK & LINKEDIN (Req F) -->
-      <!-- ========================================== -->
       <footer id="contact" class="bg-[#070A11] text-slate-300 border-t border-slate-800 pt-16 pb-12">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
             
-            <!-- Column 1: Brand & Social Links -->
             <div class="space-y-4">
               <div class="flex items-center gap-3">
                 <img src="assets/images/qimma-round.jpg" alt="Qimma" class="w-12 h-12 rounded-2xl object-cover border border-white/20 shadow-lg">
@@ -535,23 +486,19 @@ interface FeaturedCourse {
                   : 'Qimmah is your direct path to academic mastery through interactive lessons and premier educators.' }}
               </p>
               
-              <!-- Social Icons: Added Facebook & LinkedIn logos (Req F) -->
               <div class="flex items-center gap-3 pt-2">
-                <!-- Facebook Logo -->
                 <a href="https://facebook.com" target="_blank" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-[#1877F2] text-white flex items-center justify-center transition shadow-xs" title="Facebook">
                   <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
                   </svg>
                 </a>
 
-                <!-- LinkedIn Logo -->
                 <a href="https://linkedin.com" target="_blank" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-[#0A66C2] text-white flex items-center justify-center transition shadow-xs" title="LinkedIn">
                   <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
                   </svg>
                 </a>
 
-                <!-- WhatsApp Support -->
                 <a href="https://wa.me/201020653195" target="_blank" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-[#25D366] text-white flex items-center justify-center transition shadow-xs" title="WhatsApp Support">
                   <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
@@ -560,7 +507,6 @@ interface FeaturedCourse {
               </div>
             </div>
 
-            <!-- Column 2: Quick Links -->
             <div class="space-y-3">
               <h4 class="text-white font-black text-sm uppercase tracking-wider">
                 {{ lang === 'ar' ? 'روابط المنصة' : 'Navigation' }}
@@ -573,7 +519,6 @@ interface FeaturedCourse {
               </ul>
             </div>
 
-            <!-- Column 3: Portals (Req 3: Removed Admin Portal Login & Public Leaderboard) -->
             <div class="space-y-3">
               <h4 class="text-white font-black text-sm uppercase tracking-wider">
                 {{ lang === 'ar' ? 'تسجيل الدخول' : 'Portals' }}
@@ -583,7 +528,6 @@ interface FeaturedCourse {
               </ul>
             </div>
 
-            <!-- Column 4: Contact -->
             <div class="space-y-3">
               <h4 class="text-white font-black text-sm uppercase tracking-wider">
                 {{ lang === 'ar' ? 'الدعم الفني المباشر' : 'Customer Support' }}
@@ -602,7 +546,6 @@ interface FeaturedCourse {
 
           </div>
 
-          <!-- Bottom Copyright -->
           <div class="pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
             <p>© 2026 {{ lang === 'ar' ? 'منصة (قِمَّـة) التعليمية الذكية. جميع الحقوق محفوظة.' : 'Qimmah Smart Educational Platform. All Rights Reserved.' }}</p>
             <div class="flex items-center gap-6">
@@ -613,9 +556,6 @@ interface FeaturedCourse {
         </div>
       </footer>
 
-      <!-- ========================================== -->
-      <!-- COURSE DETAILS PREVIEW MODAL (Req E)       -->
-      <!-- ========================================== -->
       <div *ngIf="selectedCourseForDetails" class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4 animate-fade-in">
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 lg:p-8 max-w-lg w-full shadow-2xl relative animate-scale-in">
           
@@ -700,7 +640,6 @@ export class LandingPageComponent implements OnInit {
     this.loadRealCourses();
   }
 
-  // Scroll Spy for Navbar Underline (Req Z)
   @HostListener('window:scroll', [])
   onWindowScroll() {
     const sections = ['hero', 'features', 'courses', 'contact'];
@@ -788,14 +727,12 @@ export class LandingPageComponent implements OnInit {
     this.http.get<any[]>('https://qimma.runasp.net/api/course').subscribe({
       next: (courses) => {
         if (courses && courses.length > 0) {
-          // Dynamic sorting: Highest rating first, then total students count
           const sorted = [...courses].sort((a, b) => {
             const rA = a.rating != null && !isNaN(Number(a.rating)) ? Number(a.rating) : 0;
             const rB = b.rating != null && !isNaN(Number(b.rating)) ? Number(b.rating) : 0;
             if (rB !== rA) return rB - rA;
             return (b.totalStudentsCount || 0) - (a.totalStudentsCount || 0);
           });
-          // Exactly 4 courses displayed (Req E)
           this.displayCourses = sorted.slice(0, 4).map(c => ({
             id: c.id,
             title: c.title,

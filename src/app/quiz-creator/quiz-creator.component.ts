@@ -180,7 +180,6 @@ export class QuizCreatorComponent implements OnInit {
     });
   }
 
-  // الدالة السحرية اللي بتحل باج الكتابة في حقول مصفوفة الـ Primitives
   trackByIndex(index: number, obj: any): any {
     return index;
   }

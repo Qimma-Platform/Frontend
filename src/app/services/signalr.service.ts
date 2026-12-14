@@ -17,7 +17,6 @@ export class SignalrService {
     }
 
     this.hubConnection = new signalR.HubConnectionBuilder()
-      // FIXED: Point directly to the local API endpoint instead of the dead ngrok tunnel
       .withUrl('https://qimma.runasp.net/liveHub')
       .withAutomaticReconnect()
       .build();

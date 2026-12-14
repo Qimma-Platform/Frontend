@@ -22,7 +22,6 @@ import Chart from 'chart.js/auto';
         <span class="text-sm font-bold tracking-wide">{{ message }}</span>
       </div>
 
-      <!-- Settings & Other Modals -->
       <div *ngIf="showCropModal" class="fixed inset-0 z-[120] flex items-center justify-center bg-slate-900/80 backdrop-blur-sm px-4 animate-fade-in">
         <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 w-full max-w-lg border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col items-center">
           <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-6">
@@ -77,9 +76,6 @@ import Chart from 'chart.js/auto';
         </div>
       </div>
 
-      <!-- ======================================================== -->
-      <!-- MODAL: ENROLL STUDENT INTO COURSE (Teacher) -->
-      <!-- ======================================================== -->
       <div *ngIf="showEnrollModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 animate-fade-in">
         <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-md w-full p-6 sm:p-8 animate-fade-in">
           <div class="flex items-center justify-between mb-6">
@@ -113,9 +109,6 @@ import Chart from 'chart.js/auto';
         </div>
       </div>
 
-      <!-- ======================================================== -->
-      <!-- MODAL: UNENROLL STUDENT CONFIRMATION (Teacher) -->
-      <!-- ======================================================== -->
       <div *ngIf="showUnenrollModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm px-4 animate-fade-in">
         <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 lg:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-sm transform transition-all animate-scale-in text-center">
           <div class="w-16 h-16 rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center text-3xl mx-auto mb-4">⚠️</div>
@@ -132,9 +125,6 @@ import Chart from 'chart.js/auto';
         </div>
       </div>
 
-      <!-- ======================================================== -->
-      <!-- MODAL: COMPREHENSIVE COURSE QUIZ (New / Edit) -->
-      <!-- ======================================================== -->
       <div *ngIf="showComprehensiveQuizModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 animate-fade-in">
         <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-2xl w-full p-6 sm:p-8 animate-fade-in max-h-[90vh] overflow-y-auto">
           <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
@@ -160,14 +150,12 @@ import Chart from 'chart.js/auto';
             <button (click)="closeComprehensiveQuizModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-400 font-bold transition">✕</button>
           </div>
 
-          <!-- Alert for Error -->
           <div *ngIf="comprehensiveQuizError" class="mb-4 p-4 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 rounded-2xl text-xs font-bold flex items-center gap-2">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
             <span>{{ comprehensiveQuizError }}</span>
           </div>
 
           <div class="space-y-5">
-            <!-- Select Course and Due Date -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">{{ lang === 'ar' ? 'الكورس المستهدف' : 'Target Course' }}</label>
@@ -193,7 +181,6 @@ import Chart from 'chart.js/auto';
               {{ lang === 'ar' ? 'جاري تحميل بيانات الاختبار الشامل...' : 'Loading comprehensive exam data...' }}
             </div>
 
-            <!-- Questions Form -->
             <div *ngIf="!isComprehensiveQuizLoading && comprehensiveQuizCourseId" class="space-y-4">
               <div class="flex items-center justify-between">
                 <h4 class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
@@ -222,7 +209,6 @@ import Chart from 'chart.js/auto';
                   <input type="text" [(ngModel)]="q.text" placeholder="{{ lang === 'ar' ? 'اكتب نص السؤال هنا...' : 'Enter question text...' }}" class="w-full px-3.5 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white text-xs font-medium outline-none focus:ring-2 focus:ring-indigo-500">
                 </div>
 
-                <!-- Options -->
                 <div class="space-y-2 pt-1">
                   <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400">{{ lang === 'ar' ? 'الخيارات (اختر الإجابة الصحيحة بالضغط على الدائرة):' : 'Options (Select the correct option with the radio button):' }}</label>
                   <div *ngFor="let opt of q.options; let oIdx = index; trackBy: trackByIndex" class="flex items-center gap-2">
@@ -237,7 +223,6 @@ import Chart from 'chart.js/auto';
               </div>
             </div>
 
-            <!-- Footer Buttons -->
             <div class="flex items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
               <button *ngIf="isComprehensiveQuizEditMode" type="button" (click)="deleteComprehensiveQuiz()" [disabled]="isComprehensiveQuizSaving" class="px-4 py-2.5 bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/50 font-bold rounded-xl text-xs transition cursor-pointer">
                 {{ lang === 'ar' ? 'حذف الاختبار الشامل' : 'Delete Exam' }}
@@ -255,9 +240,6 @@ import Chart from 'chart.js/auto';
         </div>
       </div>
 
-      <!-- ======================================================== -->
-      <!-- MODAL: COMPREHENSIVE COURSE ASSIGNMENT (New / Edit) -->
-      <!-- ======================================================== -->
       <div *ngIf="showComprehensiveAssignmentModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 animate-fade-in">
         <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-2xl w-full p-6 sm:p-8 animate-fade-in max-h-[90vh] overflow-y-auto">
           <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-100 dark:border-slate-800">
@@ -280,14 +262,12 @@ import Chart from 'chart.js/auto';
             <button (click)="closeComprehensiveAssignmentModal()" class="w-8 h-8 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-400 font-bold transition">✕</button>
           </div>
 
-          <!-- Alert for Error -->
           <div *ngIf="comprehensiveAssignmentError" class="mb-4 p-4 bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 text-rose-700 dark:text-rose-300 rounded-2xl text-xs font-bold flex items-center gap-2">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
             <span>{{ comprehensiveAssignmentError }}</span>
           </div>
 
           <div class="space-y-5">
-            <!-- Select Course -->
             <div>
               <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">{{ lang === 'ar' ? 'الكورس المستهدف' : 'Target Course' }}</label>
               <select [(ngModel)]="comprehensiveAssignmentCourseId" (change)="onComprehensiveAssignmentCourseChange()" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 text-sm font-medium outline-none">
@@ -300,7 +280,6 @@ import Chart from 'chart.js/auto';
               {{ lang === 'ar' ? 'جاري تحميل بيانات الواجب الشامل...' : 'Loading comprehensive assignment data...' }}
             </div>
 
-            <!-- Form Content -->
             <div *ngIf="!isComprehensiveAssignmentLoading && comprehensiveAssignmentCourseId" class="space-y-4">
               <div>
                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">{{ lang === 'ar' ? 'عنوان الواجب الشامل' : 'Assignment Title' }}</label>
@@ -322,7 +301,6 @@ import Chart from 'chart.js/auto';
                        class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 text-sm font-medium outline-none cursor-pointer">
               </div>
 
-              <!-- Questions Header -->
               <div class="flex items-center justify-between pt-2">
                 <h4 class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
                   <span>{{ lang === 'ar' ? 'أسئلة الواجب' : 'Assignment Questions' }}</span>
@@ -333,7 +311,6 @@ import Chart from 'chart.js/auto';
                 </button>
               </div>
 
-              <!-- Questions List -->
               <div *ngFor="let q of comprehensiveAssignmentData.questions; let qIdx = index; trackBy: trackByIndex" class="p-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 space-y-3">
                 <div class="flex items-center justify-between gap-3">
                   <span class="text-xs font-extrabold text-slate-700 dark:text-slate-300"># {{ qIdx + 1 }} - {{ lang === 'ar' ? 'السؤال' : 'Question' }}</span>
@@ -352,7 +329,6 @@ import Chart from 'chart.js/auto';
                   <input type="text" [(ngModel)]="q.text" placeholder="{{ lang === 'ar' ? 'اكتب نص السؤال هنا...' : 'Enter question text...' }}" class="w-full px-3.5 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white text-xs font-medium outline-none focus:ring-2 focus:ring-indigo-500">
                 </div>
 
-                <!-- MCQ Options -->
                 <div *ngIf="q.type === 'mcq'" class="space-y-2 pt-1">
                   <label class="block text-[11px] font-bold text-slate-500 dark:text-slate-400">{{ lang === 'ar' ? 'الخيارات (اختر الإجابة الصحيحة بالضغط على الدائرة):' : 'Options (Select the correct option with the radio button):' }}</label>
                   <div *ngFor="let opt of q.options; let oIdx = index; trackBy: trackByIndex" class="flex items-center gap-2">
@@ -367,7 +343,6 @@ import Chart from 'chart.js/auto';
               </div>
             </div>
 
-            <!-- Footer Buttons -->
             <div class="flex items-center justify-between gap-3 pt-4 border-t border-slate-100 dark:border-slate-800">
               <button *ngIf="isComprehensiveAssignmentEditMode" type="button" (click)="deleteComprehensiveAssignment()" [disabled]="isComprehensiveAssignmentSaving" class="px-4 py-2.5 bg-rose-50 dark:bg-rose-950/40 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/50 font-bold rounded-xl text-xs transition cursor-pointer">
                 {{ lang === 'ar' ? 'حذف الواجب الشامل' : 'Delete Assignment' }}
@@ -385,7 +360,6 @@ import Chart from 'chart.js/auto';
         </div>
       </div>
 
-      <!-- EDIT COURSE MODAL (Matching Add New Schedule Event style) -->
       <div *ngIf="showEditCourseModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 animate-fade-in">
         <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-lg w-full p-6 sm:p-8 animate-fade-in max-h-[90vh] overflow-y-auto">
           <div class="flex items-center justify-between mb-6">
@@ -472,7 +446,6 @@ import Chart from 'chart.js/auto';
         </div>
       </div>
 
-      <!-- UNSAVED CHANGES WARNING MODAL (Overlay above settings, Red warning style) -->
       <div *ngIf="showUnsavedModal" class="fixed inset-0 z-[120] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm px-4 animate-fade-in">
         <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 lg:p-8 shadow-2xl w-full max-w-sm transform transition-all animate-scale-in border border-rose-100 dark:border-rose-900/50">
           <div class="w-16 h-16 rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-900/50 flex items-center justify-center mx-auto mb-4 shadow-sm">
@@ -487,7 +460,6 @@ import Chart from 'chart.js/auto';
         </div>
       </div>
 
-      <!-- ACCOUNT SETTINGS MODAL (Matching Add New Schedule Event style) -->
       <div *ngIf="showSettingsModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 animate-fade-in">
         <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-lg w-full p-6 sm:p-8 animate-fade-in max-h-[90vh] overflow-y-auto">
           <div class="flex items-center justify-between mb-6">
@@ -499,7 +471,6 @@ import Chart from 'chart.js/auto';
           </div>
 
           <div class="space-y-4">
-            <!-- Cover image preview & change (Req 2) -->
             <div>
               <div class="flex items-center justify-between mb-1.5">
                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">{{ lang === 'ar' ? 'صورة الغلاف للملف الشخصي' : 'Profile Cover Image' }}</label>
@@ -583,7 +554,6 @@ import Chart from 'chart.js/auto';
         </div>
       </div>
 
-      <!-- CREATE COURSE MODAL (Placed at root level with z-[100] to cover entire screen) -->
       <div *ngIf="showCreateForm" class="fixed inset-0 z-[100] bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-lg w-full p-6 sm:p-8 animate-fade-in max-h-[90vh] overflow-y-auto">
           <div class="flex items-center justify-between mb-6">
@@ -670,7 +640,6 @@ import Chart from 'chart.js/auto';
         </div>
       </div>
 
-      <!-- SCHEDULE EVENT CREATION MODAL (Placed at root level with z-[100] to cover entire screen) -->
       <div *ngIf="showEventForm" class="fixed inset-0 z-[100] bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-lg w-full p-6 sm:p-8 animate-fade-in">
           <div class="flex items-center justify-between mb-6">
@@ -695,7 +664,6 @@ import Chart from 'chart.js/auto';
                 <svg class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200" [ngClass]="{'rotate-180': isCourseDropdownOpen}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
               </button>
 
-              <!-- Dropdown List limited to ~3 items with clean scrollbar -->
               <div *ngIf="isCourseDropdownOpen" class="absolute z-30 mt-1 w-full bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl overflow-hidden animate-fade-in">
                 <div class="max-h-36 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-700">
                   <div *ngFor="let c of courses; trackBy: trackById" 
@@ -742,20 +710,17 @@ import Chart from 'chart.js/auto';
         </div>
       </div>
 
-      <!-- Mobile Backdrop Overlay -->
       <div *ngIf="isMobileSidebarOpen" 
            (click)="isMobileSidebarOpen = false" 
            class="fixed inset-0 z-40 bg-slate-950/70 backdrop-blur-xs lg:hidden animate-fade-in cursor-pointer">
       </div>
 
-      <!-- SIDEBAR -->
       <aside class="dashboard-sidebar-drawer bg-[#130E35] text-white flex flex-col shrink-0 h-screen overflow-hidden"
              [ngClass]="[
                isMobileSidebarOpen ? 'drawer-open' : 'drawer-closed',
                isSidebarCollapsed ? 'lg:w-20' : 'lg:w-72'
              ]">
         
-        <!-- Brand Header -->
         <div class="h-20 flex items-center px-6 border-b border-white/10 gap-3 justify-between shrink-0">
           <div (click)="switchTab('dashboard')" class="flex items-center gap-3 overflow-hidden cursor-pointer hover:opacity-90 transition group" *ngIf="!isSidebarCollapsed || isMobileSidebarOpen" title="Qimma Dashboard">
             <img src="assets/images/qimma-round.jpg" alt="Qimma Logo" class="w-10 h-10 rounded-2xl object-cover shadow-lg shadow-indigo-500/30 shrink-0 border border-white/20">
@@ -764,7 +729,6 @@ import Chart from 'chart.js/auto';
               <p class="text-[10px] text-indigo-300 font-bold uppercase tracking-wider">{{ t[lang].instructorPanel }}</p>
             </div>
           </div>
-          <!-- Desktop Toggle -->
           <button (click)="toggleSidebar()" 
                   class="hidden lg:flex w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 items-center justify-center text-slate-300 hover:text-white transition shrink-0"
                   [title]="isSidebarCollapsed ? (lang === 'ar' ? 'توسيع القائمة' : 'Expand Sidebar') : (lang === 'ar' ? 'طي القائمة' : 'Collapse Sidebar')">
@@ -773,7 +737,6 @@ import Chart from 'chart.js/auto';
               <path *ngIf="isSidebarCollapsed" d="M13 5l7 7-7 7M5 5l7 7-7 7"/>
             </svg>
           </button>
-          <!-- Mobile Close -->
           <button (click)="isMobileSidebarOpen = false" 
                   aria-label="Close menu"
                   class="lg:hidden w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-base font-bold shrink-0 transition cursor-pointer">
@@ -781,7 +744,6 @@ import Chart from 'chart.js/auto';
           </button>
         </div>
 
-        <!-- Instructor Profile Pill -->
         <div class="p-4 border-b border-white/10 shrink-0" *ngIf="!isSidebarCollapsed || isMobileSidebarOpen">
           <div class="p-3 rounded-2xl bg-white/5 border border-white/10 flex items-center gap-3">
             <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-500 flex items-center justify-center text-white shadow-md shrink-0 overflow-hidden font-bold">
@@ -798,7 +760,6 @@ import Chart from 'chart.js/auto';
           </div>
         </div>
 
-        <!-- Navigation Links -->
         <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto scrollbar-none">
           <button (click)="switchTab('dashboard')" 
                   [ngClass]="activeTab === 'dashboard' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' : 'text-slate-300 hover:bg-white/5 hover:text-white'"
@@ -903,7 +864,6 @@ import Chart from 'chart.js/auto';
           </button>
         </nav>
 
-        <!-- Bottom Actions -->
         <div class="p-4 border-t border-white/10 shrink-0">
           <button (click)="logout()" 
                   class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl bg-rose-500/10 hover:bg-rose-600 text-rose-300 hover:text-white font-bold text-xs transition"
@@ -919,7 +879,6 @@ import Chart from 'chart.js/auto';
         </div>
       </aside>
 
-      <!-- Main Content Wrapper -->
       <div class="flex-1 h-screen flex flex-col min-w-0 overflow-hidden bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
         <header class="h-20 bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 px-4 sm:px-6 lg:px-10 flex items-center justify-between shrink-0 shadow-sm z-10">
           <div class="flex items-center gap-2 sm:gap-3">
@@ -938,7 +897,6 @@ import Chart from 'chart.js/auto';
           </div>
 
           <div class="flex items-center gap-3">
-            <!-- Dark Mode Switcher in Header -->
             <button (click)="toggleDarkMode()" 
                     [title]="isDarkMode ? (lang === 'ar' ? 'الوضع النهاري' : 'Light Mode') : (lang === 'ar' ? 'الوضع الليلي' : 'Dark Mode')"
                     class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-amber-400 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center justify-center shadow-sm">
@@ -958,7 +916,6 @@ import Chart from 'chart.js/auto';
               </svg>
             </button>
 
-            <!-- Language Switcher in Header (Image 2) -->
             <button (click)="toggleLang()" 
                     class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-extrabold text-indigo-700 dark:text-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/40 hover:bg-indigo-100/50 dark:hover:bg-indigo-900/40 transition flex items-center gap-2">
               <svg class="w-4 h-4 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -969,7 +926,6 @@ import Chart from 'chart.js/auto';
               <span>{{ lang === 'ar' ? 'English' : 'العربية' }}</span>
             </button>
 
-            <!-- NOTIFICATION BELL (Image 2 & 3) -->
             <div class="relative notification-container">
               <button (click)="toggleNotifications()" 
                       class="relative p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-indigo-600 dark:hover:text-indigo-400 transition flex items-center justify-center">
@@ -983,7 +939,6 @@ import Chart from 'chart.js/auto';
                 </span>
               </button>
 
-              <!-- Notifications Dropdown Panel (Image 3) -->
               <div *ngIf="showNotificationsDropdown" 
                    class="absolute ltr:right-0 rtl:left-0 mt-3 w-80 sm:w-96 bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/80 dark:border-slate-800 z-50 overflow-hidden animate-fade-in"
                    [dir]="lang === 'ar' ? 'rtl' : 'ltr'">
@@ -1070,10 +1025,8 @@ import Chart from 'chart.js/auto';
               </div>
             </div>
 
-            <!-- Vertical Separator (Image 2) -->
             <div class="h-6 w-px bg-slate-200 dark:bg-slate-700"></div>
 
-            <!-- Instructor Profile Indicator in Header (Image 2) -->
             <div class="flex items-center gap-3 pl-2 cursor-pointer" (click)="openSettings()" [ngClass]="lang === 'ar' ? 'pr-2 pl-0 border-r border-slate-200 dark:border-slate-700' : 'pl-2 border-l border-slate-200 dark:border-slate-700'">
               <div class="w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 flex items-center justify-center font-bold text-sm border border-indigo-200 dark:border-indigo-800/60 overflow-hidden shadow-xs">
                 <img *ngIf="userData?.profileImage" [src]="'https://qimma.runasp.net' + userData.profileImage" class="w-full h-full object-cover">
@@ -1089,7 +1042,6 @@ import Chart from 'chart.js/auto';
 
         <main class="flex-1 overflow-y-auto p-6 lg:p-8 space-y-6">
           
-          <!-- DASHBOARD TAB -->
           <ng-container *ngIf="activeTab === 'dashboard'">
             <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
               <div>
@@ -1098,7 +1050,6 @@ import Chart from 'chart.js/auto';
               </div>
             </div>
 
-            <!-- Top Number Metrics -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm relative overflow-hidden flex flex-col justify-between hover:shadow-md transition">
                 <div class="flex items-center justify-between">
@@ -1153,7 +1104,6 @@ import Chart from 'chart.js/auto';
               </div>
             </div>
 
-            <!-- Revenue, Growth, Rating Row -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
               <div class="bg-gradient-to-br from-emerald-500 to-teal-600 rounded-3xl p-6 shadow-lg text-white relative overflow-hidden">
                 <div class="absolute -right-6 -top-6 w-24 h-24 bg-white/10 rounded-full blur-2xl"></div>
@@ -1221,10 +1171,8 @@ import Chart from 'chart.js/auto';
               </div>
             </div>
 
-            <!-- Filter Capsule matching Image 1 (Req 2) -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div class="flex flex-wrap items-center gap-2">
-                <!-- Timeframe Capsule Filter Pills (Matching image 1) -->
                 <div class="bg-white dark:bg-slate-900 rounded-full p-1.5 border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center gap-1 self-start sm:self-auto">
                   <button (click)="setChartTimeframe('7days')"
                           [ngClass]="selectedChartTimeframe === '7days' && !selectedChartDate ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'"
@@ -1248,7 +1196,6 @@ import Chart from 'chart.js/auto';
                   </button>
                 </div>
 
-                <!-- Specific Day Filter (Matching image 1) -->
                 <div class="bg-white dark:bg-slate-900 rounded-full px-3 py-1.5 border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center gap-2">
                   <svg class="w-3.5 h-3.5 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
@@ -1263,10 +1210,8 @@ import Chart from 'chart.js/auto';
               </div>
             </div>
 
-            <!-- ANALYTICS CHARTS ROW: Enrollments & Completions + Course Catalog Distribution (Req 5) -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
               
-              <!-- lg:col-span-2: Enrollments & Course Completions -->
               <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-xs flex flex-col justify-between">
                 <div class="flex items-center justify-between mb-4">
                   <div>
@@ -1297,7 +1242,6 @@ import Chart from 'chart.js/auto';
                 </div>
               </div>
 
-              <!-- 1 col: Doughnut Breakdown Chart (Course Catalog Distribution: Free vs Paid) -->
               <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-xs flex flex-col justify-between">
                 <div>
                   <h4 class="font-extrabold text-base text-slate-900 dark:text-white flex items-center gap-2 mb-1">
@@ -1328,9 +1272,7 @@ import Chart from 'chart.js/auto';
 
             </div>
 
-            <!-- YOUR TOP COURSES WIDGET (Req 2) -->
             <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-sm space-y-6">
-              <!-- Card Header -->
               <div class="flex items-center justify-between">
                 <div class="flex items-center gap-3">
                   <div class="w-10 h-10 rounded-2xl bg-amber-50 dark:bg-amber-950/40 text-amber-500 border border-amber-100 dark:border-amber-900/40 flex items-center justify-center shadow-xs">
@@ -1342,7 +1284,6 @@ import Chart from 'chart.js/auto';
                   </div>
                 </div>
 
-                <!-- Toggle Extend View All / View Less Button -->
                 <button *ngIf="topCourses && topCourses.length > 3" 
                         (click)="showAllTopCourses = !showAllTopCourses" 
                         type="button"
@@ -1352,7 +1293,6 @@ import Chart from 'chart.js/auto';
                 </button>
               </div>
 
-              <!-- Skeleton Loader while dashboard stats load -->
               <div *ngIf="isLoadingDashboard" class="space-y-4">
                 <div *ngFor="let i of [1, 2, 3]" class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800 space-y-3 animate-pulse">
                   <div class="flex justify-between items-center">
@@ -1366,22 +1306,18 @@ import Chart from 'chart.js/auto';
                 </div>
               </div>
 
-              <!-- Courses List -->
               <div class="space-y-3.5" *ngIf="!isLoadingDashboard && topCourses && topCourses.length > 0">
                 <div *ngFor="let course of (showAllTopCourses ? topCourses : topCourses.slice(0, 3)); trackBy: trackById" 
                      class="p-4 rounded-2xl bg-slate-50/70 dark:bg-slate-800/50 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-100 dark:border-slate-700/60 transition-all duration-200 space-y-2.5">
-                  <!-- Row 1: Percentage on left, Course Title on right -->
                   <div class="flex items-center justify-between gap-3">
                     <span class="text-xs sm:text-sm font-black text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-1 rounded-lg border border-emerald-200/60 dark:border-emerald-800/60 shadow-xs">{{ course.completionPercentage }}%</span>
                     <span class="text-sm sm:text-base font-bold text-slate-800 dark:text-white truncate max-w-[75%] text-start">{{ course.title }}</span>
                   </div>
 
-                  <!-- Row 2: Progress Track (filled with emerald gradient) -->
                   <div class="w-full bg-slate-200/80 dark:bg-slate-700 h-2.5 rounded-full overflow-hidden flex justify-end">
                     <div class="bg-gradient-to-r from-emerald-500 to-teal-400 h-full rounded-full transition-all duration-700 shadow-xs" [style.width.%]="course.completionPercentage"></div>
                   </div>
 
-                  <!-- Row 3: Students count on right -->
                   <div class="flex items-center justify-end gap-1.5 text-xs text-slate-500 dark:text-slate-400 font-semibold">
                     <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
                     <span>{{ course.studentsCount }} {{ t[lang].studentsCountText }}</span>
@@ -1389,16 +1325,13 @@ import Chart from 'chart.js/auto';
                 </div>
               </div>
 
-              <!-- Empty state if no courses -->
               <div *ngIf="!isLoadingDashboard && (!topCourses || topCourses.length === 0)" class="text-center py-8 text-slate-400 dark:text-slate-500 text-sm font-medium bg-slate-50 dark:bg-slate-800/40 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800">
                 {{ lang === 'ar' ? 'لا توجد كورسات منشورة حالياً لعرضها هنا.' : 'No published courses available yet.' }}
               </div>
             </div>
 
-            <!-- Transactions & Activity Feed Row (Req 4: Filter by Month and Year) -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
               
-              <!-- Recent Transactions Box -->
               <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm overflow-hidden flex flex-col max-h-[500px]">
                 <div class="flex items-center justify-between mb-6 flex-wrap gap-2">
                   <h3 class="font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
@@ -1442,7 +1375,6 @@ import Chart from 'chart.js/auto';
                       </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-50 dark:divide-slate-800">
-                      <!-- Skeleton Loader for Transactions -->
                       <ng-container *ngIf="isLoadingDashboard">
                         <tr *ngFor="let i of [1,2,3,4,5]; trackBy: trackById">
                           <td class="py-4"><div class="h-4 bg-slate-200 dark:bg-slate-700 rounded w-24 animate-pulse"></div><div class="h-2 bg-slate-100 dark:bg-slate-800 rounded w-16 mt-2 animate-pulse"></div></td>
@@ -1451,7 +1383,6 @@ import Chart from 'chart.js/auto';
                         </tr>
                       </ng-container>
 
-                      <!-- Actual Data -->
                       <ng-container *ngIf="!isLoadingDashboard">
                         <tr *ngFor="let tr of filteredRecentTransactions; trackBy: trackById" class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition">
                           <td class="py-3 text-sm font-bold text-slate-800 dark:text-white">{{ tr.studentName }}
@@ -1477,7 +1408,6 @@ import Chart from 'chart.js/auto';
                 </div>
               </div>
 
-              <!-- Activity Feed Box -->
               <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm overflow-hidden flex flex-col max-h-[500px]">
                 <div class="flex items-center justify-between mb-6 flex-wrap gap-2">
                   <h3 class="font-bold text-lg text-slate-900 dark:text-white flex items-center gap-2">
@@ -1513,7 +1443,6 @@ import Chart from 'chart.js/auto';
                 </div>
                 <div class="flex-1 overflow-y-auto relative rtl:pr-4 ltr:pl-4 border-l-2 rtl:border-r-2 rtl:border-l-0 border-slate-100 dark:border-slate-800 space-y-6">
                   
-                  <!-- Skeleton Loader for Activity Feed -->
                   <ng-container *ngIf="isLoadingDashboard">
                     <div *ngFor="let i of [1,2,3,4,5]; trackBy: trackById" class="relative flex gap-4 mt-2">
                        <div class="absolute -left-[26px] rtl:-right-[26px] rtl:left-auto top-1 w-4 h-4 rounded-full border-4 border-white dark:border-slate-900 bg-slate-200 dark:bg-slate-700 animate-pulse"></div>
@@ -1524,7 +1453,6 @@ import Chart from 'chart.js/auto';
                     </div>
                   </ng-container>
 
-                  <!-- Actual Data -->
                   <ng-container *ngIf="!isLoadingDashboard">
                     <div *ngFor="let feed of filteredActivityFeed; trackBy: trackById" class="relative">
                       <div class="absolute -left-[25px] rtl:-right-[25px] rtl:left-auto top-1 w-4 h-4 rounded-full border-4 border-white dark:border-slate-900 shadow-sm"
@@ -1561,7 +1489,6 @@ import Chart from 'chart.js/auto';
                   <p class="text-slate-500 dark:text-slate-400 text-sm mt-1">{{ t[lang].manageCourses }}</p>
                 </div>
                 <div class="flex items-center gap-2.5 flex-wrap">
-                  <!-- + New Quiz Button (Comprehensive) -->
                   <button (click)="openComprehensiveQuizModal()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl transition shadow-sm text-sm flex items-center gap-2 cursor-pointer">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                       <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
@@ -1573,7 +1500,6 @@ import Chart from 'chart.js/auto';
                     <span>+ {{ t[lang].newQuizBtn }}</span>
                   </button>
 
-                  <!-- + New Assignment Button (Comprehensive) -->
                   <button (click)="openComprehensiveAssignmentModal()" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl transition shadow-sm text-sm flex items-center gap-2 cursor-pointer">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                       <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
@@ -1582,7 +1508,6 @@ import Chart from 'chart.js/auto';
                     <span>+ {{ t[lang].newAssignmentBtn }}</span>
                   </button>
 
-                  <!-- + New Course Button -->
                   <button (click)="openCreateCourse()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl transition shadow-sm text-sm flex items-center gap-2 cursor-pointer">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                       <line x1="12" y1="5" x2="12" y2="19"></line>
@@ -1664,7 +1589,6 @@ import Chart from 'chart.js/auto';
                 <div *ngIf="filteredCourses.length === 0 && courses.length > 0" class="col-span-full bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 border-dashed p-12 text-center text-slate-500 dark:text-slate-400">{{ t[lang].noSearchResults }}</div>
               </div>
 
-              <!-- EMPTY STATE: NO COURSES PUBLISHED -->
               <div *ngIf="courses.length === 0 && !isLoading" class="bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-300 dark:border-slate-800 p-12 text-center animate-fade-in mt-6">
                 <div class="w-16 h-16 rounded-3xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-500 flex items-center justify-center mx-auto mb-4 border border-indigo-200/50 dark:border-indigo-800/50">
                   <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
@@ -1675,13 +1599,9 @@ import Chart from 'chart.js/auto';
             </div>
           </ng-container>
 
-          <!-- ======================================================== -->
-          <!-- TAB: COURSE ENROLLEES MANAGER (Teacher - Matching Image 2) -->
-          <!-- ======================================================== -->
           <ng-container *ngIf="activeTab === 'enrollees'">
             <div class="space-y-6 animate-fade-in">
               
-              <!-- Header Card (Matching Image 2) -->
               <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 lg:p-8 shadow-xs">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div>
@@ -1710,12 +1630,10 @@ import Chart from 'chart.js/auto';
                 </div>
               </div>
 
-              <!-- Empty State: Course Not Selected -->
               <div *ngIf="!selectedCourseIdForEnrollees" class="bg-white dark:bg-slate-900 rounded-3xl p-12 text-center text-slate-400 dark:text-slate-500 font-bold border border-slate-200/80 dark:border-slate-800">
                 {{ t[lang].pleaseSelectCourse }}
               </div>
 
-              <!-- Enrollees Table Card (Matching Image 2) -->
               <div *ngIf="selectedCourseIdForEnrollees" class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
                 <div class="p-6 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                   <h4 class="font-extrabold text-sm text-slate-900 dark:text-white flex items-center gap-2">
@@ -1824,7 +1742,6 @@ import Chart from 'chart.js/auto';
                 </div>
               </div>
 
-              <!-- EMPTY STATE: NO COURSES TO SELECT -->
               <div *ngIf="courses.length === 0 && !isLoading" class="bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-300 dark:border-slate-800 p-12 text-center animate-fade-in mt-6">
                 <div class="w-16 h-16 rounded-3xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-500 flex items-center justify-center mx-auto mb-4 border border-indigo-200/50 dark:border-indigo-800/50">
                   <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -1836,7 +1753,6 @@ import Chart from 'chart.js/auto';
 
             </div>
 
-            <!-- VIEW ALL PLATFORM STUDENTS (Req 10) -->
             <div *ngIf="studentViewMode === 'all-platform-students'" class="animate-fade-in">
               <div class="flex items-center justify-between mb-6 flex-wrap gap-4">
                 <div class="flex items-center gap-4">
@@ -1856,13 +1772,11 @@ import Chart from 'chart.js/auto';
                 </div>
               </div>
 
-              <!-- Search Bar -->
               <div class="bg-white dark:bg-slate-900 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-800 mb-6 flex items-center gap-3 shadow-sm">
                 <svg class="w-5 h-5 text-slate-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                 <input type="text" [(ngModel)]="allStudentsSearchQuery" [placeholder]="lang === 'ar' ? 'ابحث عن طالب بالاسم، البريد أو الهاتف...' : 'Search student by name, email or phone...'" class="w-full bg-transparent focus:outline-none text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500">
               </div>
 
-              <!-- Loading Skeleton -->
               <div *ngIf="isLoadingAllStudents" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                 <div *ngFor="let i of [1,2,3,4,5,6,7,8]; trackBy: trackById" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm animate-pulse flex items-center gap-4">
                   <div class="w-14 h-14 rounded-full bg-slate-200 dark:bg-slate-800 shrink-0"></div>
@@ -1873,7 +1787,6 @@ import Chart from 'chart.js/auto';
                 </div>
               </div>
 
-              <!-- Students Grid -->
               <div *ngIf="!isLoadingAllStudents" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                 <div *ngFor="let s of filteredAllPlatformStudents; trackBy: trackById" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-600 hover:shadow-md transition flex flex-col justify-between group">
                   <div class="flex items-start gap-3.5 mb-3">
@@ -2037,7 +1950,6 @@ import Chart from 'chart.js/auto';
                           </span>
                         </div>
                         
-                        <!-- Student Answers Summary Bar (Req 6) -->
                         <div class="mb-5 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3 text-xs font-bold shadow-xs">
                           <span class="text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                             <svg class="w-4 h-4 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
@@ -2059,7 +1971,6 @@ import Chart from 'chart.js/auto';
                         <div class="space-y-4 mb-6">
                           <div *ngFor="let q of group.assignment.answers; let i = index" class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm relative">
                             
-                            <!-- Header with Question Number and Status Badge (Req 6) -->
                             <div class="flex flex-wrap items-center justify-between gap-3 mb-3 pb-3 border-b border-slate-100 dark:border-slate-800">
                               <span class="font-extrabold text-sm text-slate-900 dark:text-white flex items-center gap-2">
                                 <span class="w-6 h-6 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center text-xs">
@@ -2068,7 +1979,6 @@ import Chart from 'chart.js/auto';
                                 <span>{{ lang === 'ar' ? 'السؤال' : 'Question' }} {{ i + 1 }}</span>
                               </span>
 
-                              <!-- Clear correctness badge -->
                               <div class="flex items-center gap-2">
                                 <span *ngIf="q.type === 'mcq' && q.isCorrect" class="px-3 py-1 bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-400 text-xs font-black rounded-xl border border-emerald-300 dark:border-emerald-800 flex items-center gap-1.5 shadow-xs">
                                   <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
@@ -2089,7 +1999,6 @@ import Chart from 'chart.js/auto';
 
                             <p class="text-sm font-bold text-slate-800 dark:text-slate-100 mb-3">{{ q.question }}</p>
                             
-                            <!-- Student's answer box -->
                             <div class="p-4 rounded-xl border text-sm font-medium"
                                  [ngClass]="q.type === 'mcq' ? (q.isCorrect ? 'bg-emerald-50/60 dark:bg-emerald-950/40 border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200' : 'bg-rose-50/60 dark:bg-rose-950/40 border-rose-200 dark:border-rose-800 text-rose-900 dark:text-rose-200') : 'bg-slate-50 dark:bg-slate-800/80 border-slate-100 dark:border-slate-700 text-slate-700 dark:text-slate-200'">
                               <span class="text-xs font-bold block mb-1" [ngClass]="q.type === 'mcq' ? (q.isCorrect ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400') : 'text-slate-500 dark:text-slate-400'">
@@ -2098,7 +2007,6 @@ import Chart from 'chart.js/auto';
                               {{ q.answer || (lang === 'ar' ? '(لم تتم الإجابة)' : '(No answer provided)') }}
                             </div>
 
-                            <!-- Model answer for MCQ questions -->
                             <div *ngIf="q.type === 'mcq' && q.correctAnswer" class="mt-3 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
                               <div class="flex items-center gap-2">
                                 <span class="text-slate-500 dark:text-slate-400">{{ lang === 'ar' ? 'الإجابة النموذجية المحددة بالسؤال:' : 'Expected Model Answer:' }}</span>
@@ -2135,7 +2043,6 @@ import Chart from 'chart.js/auto';
                 </div>
               </div>
 
-              <!-- Comprehensive Assessments for the selected student in this course (Image 2) -->
               <div *ngIf="!isLoadingStudents" class="mt-8 space-y-4">
                 <div class="flex items-center gap-2.5 pb-2 border-b border-slate-200 dark:border-slate-800">
                   <div class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold">
@@ -2151,7 +2058,6 @@ import Chart from 'chart.js/auto';
                 </div>
 
                 <div class="grid grid-cols-1 gap-4">
-                  <!-- Comprehensive Exam Result Card -->
                   <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
                     <div class="flex items-center justify-between flex-wrap gap-3 mb-3">
                       <div class="flex items-center gap-3">
@@ -2186,7 +2092,6 @@ import Chart from 'chart.js/auto';
                     </div>
                   </div>
 
-                  <!-- Comprehensive Assignment Card -->
                   <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
                     <div class="flex items-center justify-between flex-wrap gap-3 mb-3">
                       <div class="flex items-center gap-3">
@@ -2219,7 +2124,6 @@ import Chart from 'chart.js/auto';
                     </div>
 
                     <div *ngIf="studentComprehensiveAssignment" class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 space-y-4">
-                      <!-- Answers List -->
                       <div *ngFor="let q of studentComprehensiveAssignment.answers; let i = index" class="p-4 rounded-2xl bg-slate-50/70 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800 space-y-2">
                         <div class="flex items-center justify-between text-xs font-bold">
                           <span class="text-slate-700 dark:text-slate-300"># {{ i + 1 }} - {{ q.question }}</span>
@@ -2233,7 +2137,6 @@ import Chart from 'chart.js/auto';
                         </div>
                       </div>
 
-                      <!-- Teacher Grading Action -->
                       <div class="flex items-center justify-between bg-slate-50 dark:bg-slate-800/70 p-4 rounded-xl border border-slate-200 dark:border-slate-700 flex-wrap gap-3">
                         <span class="text-xs font-bold text-slate-700 dark:text-slate-300">{{ lang === 'ar' ? 'درجة الواجب الشامل:' : 'Comprehensive Assignment Grade:' }}</span>
                         <div class="flex items-center gap-2">
@@ -2258,7 +2161,6 @@ import Chart from 'chart.js/auto';
             </div>
           </ng-container>
 
-          <!-- ================= LIVE SESSIONS TAB (Req 6b) ================= -->
           <ng-container *ngIf="activeTab === 'live'">
             <div class="space-y-8 animate-fade-in">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -2276,7 +2178,6 @@ import Chart from 'chart.js/auto';
                 </div>
               </div>
 
-              <!-- Course Selection for Live -->
               <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
                 <h3 class="font-bold text-base text-slate-800 dark:text-white mb-4 flex items-center gap-2">
                   <svg class="w-5 h-5 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
@@ -2306,10 +2207,8 @@ import Chart from 'chart.js/auto';
                 </div>
               </div>
 
-              <!-- Selected Course Live Session Panel -->
               <div *ngIf="selectedCourseForLive" class="grid grid-cols-1 lg:grid-cols-3 gap-6 animate-fade-in">
                 
-                <!-- Left: Broadcast Controls -->
                 <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm flex flex-col justify-between">
                   <div>
                     <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800 mb-6">
@@ -2368,7 +2267,6 @@ import Chart from 'chart.js/auto';
                   </div>
                 </div>
 
-                <!-- Right: Enrolled Students in Selected Course -->
                 <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm flex flex-col max-h-[550px]">
                   <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800 mb-4">
                     <h4 class="font-extrabold text-slate-900 dark:text-white text-sm flex items-center gap-2">
@@ -2413,7 +2311,6 @@ import Chart from 'chart.js/auto';
             </div>
           </ng-container>
 
-          <!-- ================= SCHEDULE TAB (Req 5) ================= -->
           <ng-container *ngIf="activeTab === 'schedule'">
             <div class="space-y-6 animate-fade-in">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -2431,10 +2328,8 @@ import Chart from 'chart.js/auto';
                 </button>
               </div>
 
-              <!-- Calendar Container Card -->
               <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm space-y-6">
                 
-                <!-- Calendar Controls Header -->
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
                   <div class="flex items-center gap-3">
                     <h3 class="text-xl font-black text-slate-900 dark:text-white min-w-[150px]">
@@ -2469,7 +2364,6 @@ import Chart from 'chart.js/auto';
                   </div>
                 </div>
 
-                <!-- Day Cards Horizontal Pills Row (Mockup Style) -->
                 <div class="flex items-center gap-2.5 overflow-x-auto pb-2 scrollbar-none">
                   <div class="w-12 h-14 rounded-2xl bg-slate-50 dark:bg-slate-800 flex items-center justify-center text-slate-400 dark:text-slate-500 border border-slate-200 dark:border-slate-700 shrink-0">
                     <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
@@ -2485,13 +2379,11 @@ import Chart from 'chart.js/auto';
                   </div>
                 </div>
 
-                <!-- Main Calendar Board -->
                 <div *ngIf="isLoading" class="py-12 animate-pulse space-y-4">
                   <div *ngFor="let i of [1,2,3]; trackBy: trackById" class="h-20 bg-slate-100 dark:bg-slate-800 rounded-2xl"></div>
                 </div>
 
                 <div *ngIf="!isLoading">
-                  <!-- WEEK VIEW: Pastel Event Cards matching mockup -->
                   <div *ngIf="calendarView === 'week'" class="space-y-4 pt-2">
                     <div class="flex items-center justify-between">
                       <h3 class="font-extrabold text-sm text-slate-700 dark:text-slate-200">
@@ -2547,7 +2439,6 @@ import Chart from 'chart.js/auto';
                     </div>
                   </div>
 
-                  <!-- MONTH VIEW GRID -->
                   <div *ngIf="calendarView === 'month'" class="pt-2">
                     <div class="grid grid-cols-7 gap-2 mb-2 text-center text-xs font-bold text-slate-400 dark:text-slate-500">
                       <div>{{ lang === 'ar' ? 'أحد' : 'Sun' }}</div>
@@ -2579,7 +2470,6 @@ import Chart from 'chart.js/auto';
                       </ng-container>
                     </div>
 
-                    <!-- SELECTED DAY EVENTS IN MONTH VIEW -->
                     <div class="mt-6 pt-5 border-t border-slate-200 dark:border-slate-800 animate-fade-in">
                       <div class="flex items-center justify-between mb-4">
                         <h3 class="font-extrabold text-sm text-slate-800 dark:text-slate-200 flex items-center gap-2">
@@ -2643,11 +2533,9 @@ import Chart from 'chart.js/auto';
             </div>
           </ng-container>
 
-          <!-- ================= HELP & SUPPORT TAB (Req 6a) ================= -->
           <ng-container *ngIf="activeTab === 'support'">
             <div class="space-y-8 animate-fade-in max-w-5xl mx-auto">
               
-              <!-- Hero Banner -->
               <div class="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#130E35] via-indigo-900 to-indigo-800 p-8 lg:p-10 text-white shadow-xl">
                 <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
                 <div class="relative z-10 max-w-2xl">
@@ -2664,10 +2552,8 @@ import Chart from 'chart.js/auto';
                 </div>
               </div>
 
-              <!-- Contact Cards Row -->
               <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                 
-                <!-- Phone Support Card -->
                 <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition flex flex-col justify-between">
                   <div>
                     <div class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-4">
@@ -2682,7 +2568,6 @@ import Chart from 'chart.js/auto';
                   </a>
                 </div>
 
-                <!-- WhatsApp Support Card -->
                 <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition flex flex-col justify-between">
                   <div>
                     <div class="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-4">
@@ -2697,7 +2582,6 @@ import Chart from 'chart.js/auto';
                   </a>
                 </div>
 
-                <!-- Working Hours Card -->
                 <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition flex flex-col justify-between">
                   <div>
                     <div class="w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-4">
@@ -2715,7 +2599,6 @@ import Chart from 'chart.js/auto';
                 </div>
               </div>
 
-              <!-- Instructor FAQ Section -->
               <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-8 shadow-sm">
                 <h3 class="font-extrabold text-xl text-slate-900 dark:text-white mb-6 flex items-center gap-2">
                   <svg class="w-6 h-6 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
@@ -2777,7 +2660,6 @@ export class TeacherDashboardComponent implements OnInit {
   showDeleteModal = false;
   courseToDeleteId: number | null = null;
   
-  // Course Enrollees Management
   selectedCourseIdForEnrollees: number | null = null;
   courseEnrollees: any[] = [];
   availablePlatformStudents: any[] = [];
@@ -3891,7 +3773,6 @@ export class TeacherDashboardComponent implements OnInit {
   translateLegacyNotification(message: string, targetLang: 'ar' | 'en'): string {
     if (!message) return '';
 
-    // Live session notification
     if (message.includes('بدأ المعلم') || message.includes('started a live session')) {
       if (targetLang === 'en') {
         return message
@@ -3908,20 +3789,16 @@ export class TeacherDashboardComponent implements OnInit {
       }
     }
 
-    // Extract student & course inside quotes: 'Student' ... 'Course'
     const quotes = [...message.matchAll(/'([^']+)'/g)].map(m => m[1]);
     const student = quotes[0] || '';
     const course = quotes[1] || '';
 
-    // Amount: بمبلغ 108.00 ج.م or for 108.00 EGP
     const amountMatch = message.match(/(?:بمبلغ|for)\s*([\d\.]+)\s*(?:ج\.م|EGP)/i);
     const amount = amountMatch ? amountMatch[1] : '';
 
-    // Profit: أرباحك: 86.40 ج.م or profit: 86.40 EGP
     const profitMatch = message.match(/(?:أرباحك|profit):\s*([\d\.]+)\s*(?:ج\.م|EGP)/i);
     const profit = profitMatch ? profitMatch[1] : '';
 
-    // Platform share & instructor share:
     const platformMatch = message.match(/نسبة المنصة:\s*([\d\.]+)\s*ج\.م/);
     const platformShare = platformMatch ? platformMatch[1] : '';
     const instShareMatch = message.match(/نسبة المعلم:\s*([\d\.]+)\s*ج\.م/);
@@ -4170,7 +4047,6 @@ export class TeacherDashboardComponent implements OnInit {
       return text;
     }
 
-    // Legacy un-delimited notifications
     if (message.includes('بدأ المعلم') || message.includes('started a live session') ||
         message.includes('طالب جديد انضم') || message.includes('New student enrolled') ||
         message.includes('تم تسجيل الطالب') || message.includes('قام الطالب')) {
@@ -5064,9 +4940,6 @@ export class TeacherDashboardComponent implements OnInit {
     return assignment.answers.filter((a: any) => a.type !== 'mcq').length;
   }
 
-  // ==========================================
-  // COURSE ENROLLEES MANAGEMENT (Image 2)
-  // ==========================================
   openEnrolleesForCourse(courseId: number) {
     this.selectedCourseIdForEnrollees = courseId;
     this.activeTab = 'enrollees';
@@ -5097,7 +4970,6 @@ export class TeacherDashboardComponent implements OnInit {
         this.isLoadingEnrollees = false;
       },
       error: (err) => {
-        // Fallback to Admin enrollees endpoint if instructor endpoint returns 404
         if (err?.status === 404 || err?.status === 401 || err?.status === 403) {
           this.http.get<any[]>(`https://qimma.runasp.net/api/admin/courses/${this.selectedCourseIdForEnrollees}/enrollees`, { headers }).subscribe({
             next: (adminRes) => {
@@ -5189,7 +5061,6 @@ export class TeacherDashboardComponent implements OnInit {
         this.loadDashboardStats();
       },
       error: (err) => {
-        // Fallback to Admin enroll endpoint if instructor endpoint returns 404
         if (err?.status === 404 || err?.status === 401 || err?.status === 403) {
           this.http.post(`https://qimma.runasp.net/api/admin/courses/${this.selectedCourseIdForEnrollees}/enroll`,
             { studentId: this.studentIdToEnroll },
@@ -5239,7 +5110,6 @@ export class TeacherDashboardComponent implements OnInit {
         this.loadDashboardStats();
       },
       error: (err) => {
-        // Fallback to admin delete enrollment endpoint if 404
         if (err?.status === 404 || err?.status === 401 || err?.status === 403) {
           this.http.delete(`https://qimma.runasp.net/api/admin/courses/${this.selectedCourseIdForEnrollees}/enroll/${this.enrolleeToUnenroll.studentId}`, { headers }).subscribe({
             next: () => {
@@ -5265,9 +5135,6 @@ export class TeacherDashboardComponent implements OnInit {
     });
   }
 
-  // ========================================================
-  // COMPREHENSIVE QUIZ STATE & METHODS
-  // ========================================================
   showComprehensiveQuizModal = false;
   comprehensiveQuizCourseId: number | null = null;
   comprehensiveQuizDueDate: string = '';
@@ -5443,9 +5310,6 @@ export class TeacherDashboardComponent implements OnInit {
     });
   }
 
-  // ========================================================
-  // COMPREHENSIVE ASSIGNMENT STATE & METHODS
-  // ========================================================
   showComprehensiveAssignmentModal = false;
   comprehensiveAssignmentCourseId: number | null = null;
   isComprehensiveAssignmentLoading = false;

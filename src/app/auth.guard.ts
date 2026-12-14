@@ -8,7 +8,6 @@ export function isTokenExpired(token: string | null): boolean {
     if (parts.length !== 3) return true;
     const payload = JSON.parse(atob(parts[1]));
     if (!payload.exp) return false;
-    // Buffer of 5 seconds to prevent race conditions
     return payload.exp * 1000 <= Date.now() + 5000;
   } catch {
     return true;
@@ -23,10 +22,6 @@ export function clearUserSession() {
   localStorage.removeItem('userEmail');
 }
 
-/**
- * Standard guard for Student, Teacher, and common authenticated routes.
- * Always redirects unauthenticated or expired sessions to `/login`.
- */
 export const authGuard: CanActivateFn = (route, state) => {
   const router = inject(Router);
   
@@ -35,7 +30,6 @@ export const authGuard: CanActivateFn = (route, state) => {
     if (token && !isTokenExpired(token)) {
       return true;
     }
-    // Token is missing or expired -> clean session
     clearUserSession();
   }
 
@@ -43,11 +37,6 @@ export const authGuard: CanActivateFn = (route, state) => {
   return false;
 };
 
-/**
- * Strict guard specifically for Admin portal and Admin Dashboard.
- * Non-admins (Students, Teachers) are bounced to their respective dashboards.
- * Only genuine, unauthenticated visitors seeking admin access are sent to `/admin-portal/login`.
- */
 export const adminGuard: CanActivateFn = (route, state) => {
   const router = inject(Router);
   
@@ -61,7 +50,6 @@ export const adminGuard: CanActivateFn = (route, state) => {
         return true;
       }
       
-      // User is logged in as a Student or Teacher -> protect admin route without sending them to admin login
       if (roleStr === '1' || roleStr === 'teacher' || roleStr === 'instructor') {
         router.navigate(['/teacher-dashboard'], { replaceUrl: true });
       } else {
@@ -70,7 +58,6 @@ export const adminGuard: CanActivateFn = (route, state) => {
       return false;
     }
 
-    // Token is expired or missing
     clearUserSession();
   }
 

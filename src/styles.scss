@@ -29,7 +29,6 @@ html.dark body {
   color: #f1f5f9;
 }
 
-/* Dark mode scrollbars */
 html.dark ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -48,7 +47,6 @@ html.dark ::-webkit-scrollbar-thumb:hover {
   background: #475569;
 }
 
-/* Responsive Drawer for Dashboards (Mobile Drawer vs Desktop Sidebar) */
 @media (max-width: 1023.98px) {
   .dashboard-sidebar-drawer {
     position: fixed !important;

@@ -11,7 +11,6 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
   template: `
     <div [dir]="lang === 'ar' ? 'rtl' : 'ltr'" class="min-h-screen bg-[#0d0924] dark:bg-slate-950 flex flex-col justify-between p-4 sm:p-6 relative text-slate-800 dark:text-slate-100 font-sans selection:bg-indigo-500 selection:text-white">
       
-      <!-- Top Bar: Logo & Language Toggle -->
       <header class="w-full max-w-5xl mx-auto flex items-center justify-between py-2 z-20">
         <a routerLink="/home" class="flex items-center gap-3 group cursor-pointer">
           <img src="assets/images/qimma-round.jpg" alt="Qimma Brand" 
@@ -37,7 +36,6 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
         </button>
       </header>
 
-      <!-- Toast Notification -->
       <div *ngIf="notification.message" 
            [ngClass]="{'bg-emerald-500 text-white shadow-emerald-500/30': notification.type === 'success', 'bg-rose-500 text-white shadow-rose-500/30': notification.type === 'error'}"
            class="fixed top-6 left-1/2 transform -translate-x-1/2 z-[100] px-6 py-3 rounded-2xl shadow-xl text-sm font-bold flex items-center gap-3 animate-fade-in transition-all">
@@ -46,16 +44,13 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
         <span>{{ notification.message }}</span>
       </div>
 
-      <!-- Main Container -->
       <main class="flex-1 flex items-center justify-center p-2 relative z-20">
         
-        <!-- Glow Backdrops -->
         <div class="absolute w-80 h-80 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none -top-10 -left-10"></div>
         <div class="absolute w-80 h-80 bg-purple-500/20 rounded-full blur-3xl pointer-events-none -bottom-10 -right-10"></div>
 
         <div class="w-full max-w-[480px] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-[2.5rem] shadow-2xl p-7 sm:p-10 animate-fade-in text-center relative overflow-hidden">
           
-          <!-- Modern Icon Header (Padlock SVG) -->
           <div class="w-16 h-16 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 rounded-2xl mx-auto flex items-center justify-center mb-5 shadow-inner border border-indigo-100 dark:border-indigo-900/40">
             <svg class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
@@ -71,7 +66,6 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
 
           <form [formGroup]="resetForm" (ngSubmit)="onSubmit()" class="text-start space-y-4">
             
-            <!-- Email Address (Display Only / Non-editable Req 3) -->
             <div>
               <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5 flex items-center justify-between">
                 <span>{{ lang === 'ar' ? 'البريد الإلكتروني المرتبط بالحساب' : 'Account Email Address' }}</span>
@@ -92,7 +86,6 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
               </div>
             </div>
 
-            <!-- New Password -->
             <div>
               <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                 {{ lang === 'ar' ? 'كلمة المرور الجديدة' : 'New Password' }}
@@ -111,7 +104,6 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
                 </button>
               </div>
               
-              <!-- Sequential Password Meter -->
               <div class="mt-2 flex gap-1.5">
                 <div class="h-1.5 flex-1 rounded-full transition-colors duration-300" [ngClass]="reqLength ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-slate-700'"></div>
                 <div class="h-1.5 flex-1 rounded-full transition-colors duration-300" [ngClass]="reqCase ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-slate-700'"></div>
@@ -119,7 +111,6 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
                 <div class="h-1.5 flex-1 rounded-full transition-colors duration-300" [ngClass]="reqSpecial ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-slate-700'"></div>
               </div>
 
-              <!-- Requirements Checklist -->
               <div class="grid grid-cols-2 gap-2 mt-3 text-xs">
                 <div class="flex items-center gap-1.5 transition-colors duration-200" [ngClass]="reqLength ? 'text-emerald-600 dark:text-emerald-400 font-bold' : 'text-slate-400 dark:text-slate-500'">
                   <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
@@ -148,7 +139,6 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
               </div>
             </div>
 
-            <!-- Confirm Password -->
             <div>
               <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                 {{ lang === 'ar' ? 'تأكيد كلمة المرور' : 'Confirm Password' }}
@@ -163,7 +153,6 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
               </p>
             </div>
 
-            <!-- Submit Button -->
             <button type="submit" 
                     [disabled]="resetForm.invalid || !isPasswordStrong || isSubmitting" 
                     class="w-full py-4 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-black rounded-2xl transition shadow-xl shadow-indigo-600/30 disabled:opacity-50 mt-6 flex items-center justify-center gap-2 cursor-pointer">
@@ -171,7 +160,6 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
               <span>{{ lang === 'ar' ? 'حفظ كلمة المرور الجديدة' : 'Reset Password' }}</span>
             </button>
 
-            <!-- Back to Login Link -->
             <div class="text-center pt-2">
               <a [routerLink]="isAdmin ? '/admin-portal/login' : '/login'" class="text-xs font-bold text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition cursor-pointer">
                 {{ lang === 'ar' ? '← العودة لتسجيل الدخول' : '← Back to login' }}
@@ -183,7 +171,6 @@ import { ActivatedRoute, Router, RouterModule } from '@angular/router';
         </div>
       </main>
 
-      <!-- Footer -->
       <footer class="w-full py-3 text-center text-xs text-white/50 z-20">
         © 2026 {{ lang === 'ar' ? 'منصة قِمَّـة التعليمية. جميع الحقوق محفوظة.' : 'Qimma E-Learning Platform. All Rights Reserved.' }}
       </footer>
@@ -246,7 +233,6 @@ export class ResetPasswordComponent implements OnInit {
       }
 
       if (this.token) {
-        // Try decoding email and role from JWT payload
         try {
           const parts = this.token.split('.');
           if (parts.length === 3) {

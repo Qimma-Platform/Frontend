@@ -130,7 +130,6 @@ interface AdminTeacherEarnings {
   template: `
     <div class="bg-[#F4F7FE] dark:bg-[#0B0F19] text-slate-800 dark:text-slate-100 h-screen w-full flex overflow-hidden relative font-sans" [dir]="lang === 'ar' ? 'rtl' : 'ltr'">
       
-      <!-- TOAST NOTIFICATION (Without emojis, using clean SVGs) -->
       <div *ngIf="toastMessage" 
            [ngClass]="toastType === 'success' ? 'bg-emerald-600 shadow-emerald-500/30' : 'bg-rose-600 shadow-rose-500/30'" 
            class="fixed top-6 left-1/2 transform -translate-x-1/2 z-[9999] px-6 py-3.5 rounded-2xl shadow-2xl text-white font-bold transition-all duration-300 flex items-center gap-3 animate-fade-in pointer-events-auto border border-white/20">
@@ -146,20 +145,17 @@ interface AdminTeacherEarnings {
         <span class="text-sm tracking-wide">{{ toastMessage }}</span>
       </div>
 
-      <!-- Mobile Backdrop Overlay -->
       <div *ngIf="isMobileSidebarOpen" 
            (click)="isMobileSidebarOpen = false" 
            class="fixed inset-0 z-40 bg-slate-950/70 backdrop-blur-xs lg:hidden animate-fade-in cursor-pointer">
       </div>
 
-      <!-- SIDEBAR -->
       <aside class="dashboard-sidebar-drawer bg-[#130E35] text-white flex flex-col shrink-0 h-screen overflow-hidden"
              [ngClass]="[
                isMobileSidebarOpen ? 'drawer-open' : 'drawer-closed',
                isSidebarCollapsed ? 'lg:w-20' : 'lg:w-72'
              ]">
         
-        <!-- Brand Header -->
         <div class="h-20 flex items-center px-6 border-b border-white/10 gap-3 justify-between shrink-0">
           <div (click)="switchTab('overview')" class="flex items-center gap-3 overflow-hidden cursor-pointer hover:opacity-90 transition group" *ngIf="!isSidebarCollapsed || isMobileSidebarOpen" title="Qimma Dashboard">
             <img src="assets/images/qimma-round.jpg" alt="Qimma Logo" class="w-10 h-10 rounded-2xl object-cover shadow-lg shadow-indigo-500/30 shrink-0 border border-white/20">
@@ -168,7 +164,6 @@ interface AdminTeacherEarnings {
               <p class="text-[10px] text-indigo-300 font-bold uppercase tracking-wider">{{ t[lang].adminPanel }}</p>
             </div>
           </div>
-          <!-- Desktop Toggle -->
           <button (click)="toggleSidebar()" 
                   class="hidden lg:flex w-9 h-9 rounded-xl bg-white/5 hover:bg-white/15 items-center justify-center text-slate-300 hover:text-white transition shrink-0"
                   [title]="isSidebarCollapsed ? (lang === 'ar' ? 'توسيع القائمة' : 'Expand Sidebar') : (lang === 'ar' ? 'طي القائمة' : 'Collapse Sidebar')">
@@ -177,7 +172,6 @@ interface AdminTeacherEarnings {
               <path *ngIf="isSidebarCollapsed" d="M13 5l7 7-7 7M5 5l7 7-7 7"/>
             </svg>
           </button>
-          <!-- Mobile Close -->
           <button (click)="isMobileSidebarOpen = false" 
                   aria-label="Close menu"
                   class="lg:hidden w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white text-base font-bold shrink-0 transition cursor-pointer">
@@ -185,7 +179,6 @@ interface AdminTeacherEarnings {
           </button>
         </div>
 
-        <!-- Admin Profile Pill -->
         <div class="p-4 border-b border-white/10 shrink-0" *ngIf="!isSidebarCollapsed || isMobileSidebarOpen">
           <div (click)="switchTab('settings')" class="p-3 rounded-2xl bg-white/5 border border-white/10 flex items-center gap-3 cursor-pointer hover:bg-white/10 transition" [title]="t[lang].accountSettings">
             <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-500 flex items-center justify-center text-white shadow-md shrink-0 overflow-hidden font-bold">
@@ -202,10 +195,8 @@ interface AdminTeacherEarnings {
           </div>
         </div>
 
-        <!-- Navigation Links (Fixed Container with internal scrollbar if screen is very short) -->
         <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto scrollbar-none">
           
-          <!-- 1. Overview Tab -->
           <button (click)="switchTab('overview')" 
                   [ngClass]="activeTab === 'overview' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' : 'text-slate-300 hover:bg-white/5 hover:text-white'"
                   class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm transition-all text-start"
@@ -220,7 +211,6 @@ interface AdminTeacherEarnings {
             <span *ngIf="!isSidebarCollapsed || isMobileSidebarOpen">{{ t[lang].overview }}</span>
           </button>
 
-          <!-- 2. Students Tab -->
           <button (click)="switchTab('students')" 
                   [ngClass]="activeTab === 'students' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' : 'text-slate-300 hover:bg-white/5 hover:text-white'"
                   class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm transition-all text-start"
@@ -233,7 +223,6 @@ interface AdminTeacherEarnings {
             <span *ngIf="!isSidebarCollapsed || isMobileSidebarOpen" class="truncate">{{ t[lang].students }}</span>
           </button>
 
-          <!-- 3. Instructors Tab -->
           <button (click)="switchTab('instructors')" 
                   [ngClass]="activeTab === 'instructors' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' : 'text-slate-300 hover:bg-white/5 hover:text-white'"
                   class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm transition-all text-start"
@@ -246,7 +235,6 @@ interface AdminTeacherEarnings {
             <span *ngIf="!isSidebarCollapsed || isMobileSidebarOpen" class="truncate">{{ t[lang].instructors }}</span>
           </button>
 
-          <!-- 4. Courses Tab (Grouped by Instructor view first) -->
           <button (click)="switchTab('courses', { courseView: 'instructors' })" 
                   [ngClass]="activeTab === 'courses' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' : 'text-slate-300 hover:bg-white/5 hover:text-white'"
                   class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm transition-all text-start"
@@ -259,7 +247,6 @@ interface AdminTeacherEarnings {
             <span *ngIf="!isSidebarCollapsed || isMobileSidebarOpen" class="truncate">{{ t[lang].courses }}</span>
           </button>
 
-          <!-- 5. Course Enrollees Tab -->
           <button (click)="switchTab('enrollees')" 
                   [ngClass]="activeTab === 'enrollees' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' : 'text-slate-300 hover:bg-white/5 hover:text-white'"
                   class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm transition-all text-start"
@@ -274,7 +261,6 @@ interface AdminTeacherEarnings {
             <span *ngIf="!isSidebarCollapsed || isMobileSidebarOpen">{{ t[lang].courseEnrollees }}</span>
           </button>
 
-          <!-- 6. Paid Students Tab (New requirement 5) -->
           <button (click)="switchTab('paid-students')" 
                   [ngClass]="activeTab === 'paid-students' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' : 'text-slate-300 hover:bg-white/5 hover:text-white'"
                   class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm transition-all text-start"
@@ -287,7 +273,6 @@ interface AdminTeacherEarnings {
             <span *ngIf="!isSidebarCollapsed || isMobileSidebarOpen" class="truncate">{{ t[lang].paidStudents }}</span>
           </button>
 
-          <!-- 7. Teacher Earnings Tab (New Requirement) -->
           <button (click)="switchTab('teacher-earnings')" 
                   [ngClass]="activeTab === 'teacher-earnings' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' : 'text-slate-300 hover:bg-white/5 hover:text-white'"
                   class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm transition-all text-start"
@@ -299,7 +284,6 @@ interface AdminTeacherEarnings {
             <span *ngIf="!isSidebarCollapsed || isMobileSidebarOpen" class="truncate">{{ t[lang].teacherEarnings }}</span>
           </button>
 
-          <!-- 7. Audit Logs Tab -->
           <button (click)="switchTab('logs')" 
                   [ngClass]="activeTab === 'logs' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' : 'text-slate-300 hover:bg-white/5 hover:text-white'"
                   class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm transition-all text-start"
@@ -315,7 +299,6 @@ interface AdminTeacherEarnings {
             <span *ngIf="!isSidebarCollapsed || isMobileSidebarOpen">{{ t[lang].auditLogs }}</span>
           </button>
 
-          <!-- 8. Account Settings Tab (New requirement 8) -->
           <button (click)="switchTab('settings')" 
                   [ngClass]="activeTab === 'settings' ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' : 'text-slate-300 hover:bg-white/5 hover:text-white'"
                   class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm transition-all text-start"
@@ -330,7 +313,6 @@ interface AdminTeacherEarnings {
 
         </nav>
 
-        <!-- Bottom Actions (Log Out directly placed below sections like teacher/student dashboard, NO language switcher here) -->
         <div class="p-4 border-t border-white/10 shrink-0">
           <button (click)="logout()" 
                   class="w-full flex items-center gap-3 px-4 py-3 rounded-2xl bg-rose-500/10 hover:bg-rose-600 text-rose-300 hover:text-white font-bold text-xs transition"
@@ -346,10 +328,8 @@ interface AdminTeacherEarnings {
         </div>
       </aside>
 
-      <!-- MAIN CONTENT WRAPPER -->
       <div class="flex-1 h-screen flex flex-col min-w-0 overflow-hidden bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
         
-        <!-- TOP APP BAR -->
         <header class="h-20 bg-white dark:bg-slate-900 border-b border-slate-200/80 dark:border-slate-800 px-4 sm:px-6 lg:px-10 flex items-center justify-between shrink-0 shadow-sm z-10">
           <div class="flex items-center gap-2 sm:gap-3">
             <button (click)="isMobileSidebarOpen = !isMobileSidebarOpen" 
@@ -371,7 +351,6 @@ interface AdminTeacherEarnings {
           </div>
 
           <div class="flex items-center gap-3">
-            <!-- Dark Mode Switcher in Header -->
             <button (click)="toggleDarkMode()" 
                     [title]="isDarkMode ? (lang === 'ar' ? 'الوضع النهاري' : 'Light Mode') : (lang === 'ar' ? 'الوضع الليلي' : 'Dark Mode')"
                     class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-amber-400 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 transition flex items-center justify-center shadow-sm">
@@ -391,7 +370,6 @@ interface AdminTeacherEarnings {
               </svg>
             </button>
 
-            <!-- Language Switcher in Header -->
             <button (click)="toggleLanguage()" 
                     class="px-2.5 sm:px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-extrabold text-indigo-700 dark:text-indigo-400 bg-indigo-50/50 dark:bg-indigo-950/40 hover:bg-indigo-100/50 dark:hover:bg-indigo-900/40 transition flex items-center gap-1.5 sm:gap-2 shrink-0">
               <svg class="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -402,7 +380,6 @@ interface AdminTeacherEarnings {
               <span>{{ lang === 'ar' ? 'EN' : 'عربي' }}</span>
             </button>
 
-            <!-- NOTIFICATION BELL (Req 5) -->
             <div class="relative notification-container">
               <button (click)="toggleNotifications()" 
                       class="relative p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 hover:text-indigo-600 dark:hover:text-indigo-400 transition flex items-center justify-center">
@@ -416,7 +393,6 @@ interface AdminTeacherEarnings {
                 </span>
               </button>
 
-              <!-- Notifications Dropdown Panel -->
               <div *ngIf="showNotificationsDropdown" 
                    class="absolute ltr:right-0 rtl:left-0 mt-3 w-80 sm:w-96 bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200/80 dark:border-slate-800 z-50 overflow-hidden animate-fade-in"
                    [dir]="lang === 'ar' ? 'rtl' : 'ltr'">
@@ -498,7 +474,6 @@ interface AdminTeacherEarnings {
               </div>
             </div>
 
-            <!-- Admin Profile Indicator -->
             <div (click)="switchTab('settings')" class="flex items-center gap-3 pl-2 cursor-pointer hover:opacity-80 transition" [title]="t[lang].accountSettings" [ngClass]="lang === 'ar' ? 'pr-2 pl-0 border-r border-slate-200 dark:border-slate-800' : 'pl-2 border-l border-slate-200 dark:border-slate-800'">
               <div class="w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 flex items-center justify-center font-bold text-sm border border-indigo-200 dark:border-indigo-800/60 overflow-hidden shadow-xs">
                 <img *ngIf="adminProfile?.profileImage" [src]="'https://qimma.runasp.net' + adminProfile!.profileImage" class="w-full h-full object-cover">
@@ -512,22 +487,16 @@ interface AdminTeacherEarnings {
           </div>
         </header>
 
-        <!-- MAIN SCROLLABLE BODY -->
         <main class="flex-1 overflow-y-auto p-6 lg:p-8 space-y-6">
 
-          <!-- ======================================================== -->
-          <!-- TAB 1: EXECUTIVE ANALYTICAL DASHBOARD OVERVIEW (Req 6 & 7) -->
-          <!-- ======================================================== -->
           <div *ngIf="activeTab === 'overview'" class="space-y-6 animate-fade-in">
             
-            <!-- Top Controls & Timeframe Filters -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <h3 class="text-lg font-black text-slate-900 dark:text-white">{{ t[lang].executiveOverview }}</h3>
                 <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">{{ t[lang].executiveOverviewDesc }}</p>
               </div>
 
-              <!-- Timeframe Filter Buttons -->
               <div class="flex items-center gap-1.5 p-1 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
                 <button *ngFor="let tf of timeframeOptions" 
                         (click)="setTimeframe(tf.id)" 
@@ -538,10 +507,8 @@ interface AdminTeacherEarnings {
               </div>
             </div>
 
-            <!-- COMPACT METRIC CARDS ROW (Req 7: Text on left, Icon on right, Smaller height) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
               
-              <!-- Total Students -->
               <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-xs hover:shadow-md transition flex items-center justify-between">
                 <div>
                   <p class="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">{{ t[lang].totalStudents }}</p>
@@ -558,7 +525,6 @@ interface AdminTeacherEarnings {
                 </div>
               </div>
 
-              <!-- Total Instructors -->
               <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-xs hover:shadow-md transition flex items-center justify-between">
                 <div>
                   <p class="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">{{ t[lang].totalInstructors }}</p>
@@ -575,7 +541,6 @@ interface AdminTeacherEarnings {
                 </div>
               </div>
 
-              <!-- Total Courses -->
               <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-xs hover:shadow-md transition flex items-center justify-between">
                 <div>
                   <p class="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">{{ t[lang].totalCourses }}</p>
@@ -592,7 +557,6 @@ interface AdminTeacherEarnings {
                 </div>
               </div>
 
-              <!-- Total Enrollments -->
               <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-xs hover:shadow-md transition flex items-center justify-between">
                 <div>
                   <p class="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">{{ t[lang].totalEnrollments }}</p>
@@ -611,7 +575,6 @@ interface AdminTeacherEarnings {
                 </div>
               </div>
 
-              <!-- Platform Revenue -->
               <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 shadow-xs hover:shadow-md transition flex items-center justify-between">
                 <div>
                   <p class="text-[11px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">{{ t[lang].platformRevenue }}</p>
@@ -632,10 +595,8 @@ interface AdminTeacherEarnings {
 
             </div>
 
-            <!-- ANALYTICS CHARTS ROW (Chart.js) -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
               
-              <!-- Main Trend Chart (Revenue & Monthly Enrollments) -->
               <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-xs flex flex-col justify-between">
                 <div class="flex items-center justify-between mb-4">
                   <div>
@@ -665,7 +626,6 @@ interface AdminTeacherEarnings {
                 </div>
               </div>
 
-              <!-- Doughnut Breakdown Chart (Course Distribution: Free vs Paid) -->
               <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-xs flex flex-col justify-between">
                 <div>
                   <h4 class="font-extrabold text-base text-slate-900 dark:text-white flex items-center gap-2 mb-1">
@@ -696,10 +656,8 @@ interface AdminTeacherEarnings {
 
             </div>
 
-            <!-- ANALYTICAL RANKING TABLES (Top Performing Courses & Top Instructors) -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
               
-              <!-- Top Performing Courses -->
               <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-xs">
                 <div class="flex items-center justify-between mb-4">
                   <h4 class="font-extrabold text-base text-slate-900 dark:text-white flex items-center gap-2">
@@ -742,7 +700,6 @@ interface AdminTeacherEarnings {
                 </div>
               </div>
 
-              <!-- Top Instructors -->
               <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-xs">
                 <div class="flex items-center justify-between mb-4">
                   <h4 class="font-extrabold text-base text-slate-900 dark:text-white flex items-center gap-2">
@@ -785,13 +742,9 @@ interface AdminTeacherEarnings {
 
           </div>
 
-          <!-- ======================================================== -->
-          <!-- TAB 2: STUDENTS MANAGEMENT -->
-          <!-- ======================================================== -->
           <div *ngIf="activeTab === 'students'" class="space-y-6 animate-fade-in">
             
             <div class="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center justify-between">
-              <!-- Search bar -->
               <div class="relative flex-1 max-w-md">
                 <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -804,7 +757,6 @@ interface AdminTeacherEarnings {
                        class="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:ring-2 focus:ring-indigo-500 outline-none shadow-xs">
               </div>
 
-              <!-- Add student button (Req 9: Matching teacher dashboard button color) -->
               <button (click)="openAddStudentModal()" 
                       class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl transition shadow-sm flex items-center justify-center gap-2 text-sm">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -815,7 +767,6 @@ interface AdminTeacherEarnings {
               </button>
             </div>
 
-            <!-- Students Table -->
             <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
               <div class="overflow-x-auto">
                 <table class="w-full text-left text-sm" [dir]="lang === 'ar' ? 'rtl' : 'ltr'">
@@ -883,13 +834,9 @@ interface AdminTeacherEarnings {
 
           </div>
 
-          <!-- ======================================================== -->
-          <!-- TAB 3: INSTRUCTORS MANAGEMENT -->
-          <!-- ======================================================== -->
           <div *ngIf="activeTab === 'instructors'" class="space-y-6 animate-fade-in">
             
             <div class="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center justify-between">
-              <!-- Search bar -->
               <div class="relative flex-1 max-w-md">
                 <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -902,7 +849,6 @@ interface AdminTeacherEarnings {
                        class="w-full pl-10 pr-4 py-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:ring-2 focus:ring-indigo-500 outline-none shadow-xs">
               </div>
 
-              <!-- Add instructor button (Req 9: Matching teacher dashboard button color) -->
               <button (click)="openAddInstructorModal()" 
                       class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl transition shadow-sm flex items-center justify-center gap-2 text-sm">
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -913,7 +859,6 @@ interface AdminTeacherEarnings {
               </button>
             </div>
 
-            <!-- Instructors Table -->
             <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
               <div class="overflow-x-auto">
                 <table class="w-full text-left text-sm" [dir]="lang === 'ar' ? 'rtl' : 'ltr'">
@@ -985,17 +930,11 @@ interface AdminTeacherEarnings {
 
           </div>
 
-          <!-- ======================================================== -->
-          <!-- TAB 4: COURSES MANAGEMENT (Req 10: Instructor first, All courses button) -->
-          <!-- ======================================================== -->
           <div *ngIf="activeTab === 'courses'" class="space-y-6 animate-fade-in">
             
-            <!-- VIEW 1: INSTRUCTOR SELECTION VIEW (Default according to Req 10) -->
             <div *ngIf="courseViewMode === 'instructors'" class="space-y-6">
               
-              <!-- Action Bar -->
               <div class="flex flex-col sm:flex-row gap-4 items-stretch sm:items-center justify-between">
-                <!-- Search bar -->
                 <div class="relative flex-1 max-w-md">
                   <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1009,7 +948,6 @@ interface AdminTeacherEarnings {
                 </div>
 
                 <div class="flex items-center gap-3">
-                  <!-- Button to view all courses on platform (Req 10) -->
                   <button (click)="showAllCoursesView()" 
                           class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl transition shadow-sm flex items-center justify-center gap-2 text-sm">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1025,7 +963,6 @@ interface AdminTeacherEarnings {
                 </div>
               </div>
 
-              <!-- Instructors Grid -->
               <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <div *ngFor="let inst of filteredInstructorsForCourses" 
                      class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-xs hover:shadow-md transition flex flex-col justify-between">
@@ -1048,7 +985,6 @@ interface AdminTeacherEarnings {
                     </div>
                   </div>
 
-                  <!-- Button to view this instructor's courses -->
                   <button (click)="viewInstructorCourses(inst)" 
                           class="w-full py-2.5 bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-indigo-700 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-900/40 font-bold rounded-xl text-xs transition flex items-center justify-center gap-2">
                     <span>{{ t[lang].viewInstructorCoursesBtn }}</span>
@@ -1062,13 +998,10 @@ interface AdminTeacherEarnings {
 
             </div>
 
-            <!-- VIEW 2: DRILL-DOWN INTO SINGLE INSTRUCTOR'S COURSES, ALL PLATFORM COURSES, OR STUDENT ENROLLED COURSES -->
             <div *ngIf="courseViewMode === 'instructor-courses' || courseViewMode === 'all' || courseViewMode === 'student-courses'" class="space-y-6">
               
-              <!-- Back header & Sub-title -->
               <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="flex items-center gap-4">
-                  <!-- Back button for student courses -->
                   <button *ngIf="courseViewMode === 'student-courses'" (click)="backToStudentsView()" 
                           class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition flex items-center gap-1.5 text-xs font-bold shrink-0 border border-slate-200 dark:border-slate-700">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1078,7 +1011,6 @@ interface AdminTeacherEarnings {
                     <span>{{ t[lang].backToStudents }}</span>
                   </button>
 
-                  <!-- Back button for instructor courses or all courses -->
                   <button *ngIf="courseViewMode !== 'student-courses'" (click)="backToInstructorsCourseView()" 
                           class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition flex items-center gap-1.5 text-xs font-bold shrink-0 border border-slate-200 dark:border-slate-700">
                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1116,7 +1048,6 @@ interface AdminTeacherEarnings {
                 </div>
               </div>
 
-              <!-- Courses Grid -->
               <div *ngIf="displayedCourses.length === 0" class="bg-white dark:bg-slate-900 rounded-3xl p-12 text-center text-slate-400 dark:text-slate-500 font-bold border border-slate-200/80 dark:border-slate-800">
                 {{ t[lang].noCoursesFound }}
               </div>
@@ -1223,12 +1154,8 @@ interface AdminTeacherEarnings {
 
             </div>
 
-            <!-- ======================================================== -->
-            <!-- VIEW 3: COURSE LESSONS VIEWER & MANAGER (Req 4) -->
-            <!-- ======================================================== -->
             <div *ngIf="courseViewMode === 'course-lessons'" class="space-y-6 animate-fade-in">
               
-              <!-- Back header & Sub-title -->
               <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div class="flex items-center gap-4">
                   <button (click)="backFromCourseLessons()" 
@@ -1262,7 +1189,6 @@ interface AdminTeacherEarnings {
                 </div>
               </div>
 
-              <!-- Lessons List -->
               <div *ngIf="isLoadingLessons" class="bg-white dark:bg-slate-900 rounded-3xl p-12 text-center text-slate-400 dark:text-slate-500 font-bold border border-slate-200/80 dark:border-slate-800">
                 <div class="inline-block animate-spin w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full mb-3"></div>
                 <p>{{ t[lang].processing }}</p>
@@ -1276,7 +1202,6 @@ interface AdminTeacherEarnings {
                 <div *ngFor="let lesson of adminCourseLessons; let i = index" 
                      class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xs hover:shadow-md transition overflow-hidden flex flex-col justify-between">
                   <div>
-                    <!-- Video player / preview area -->
                     <div class="aspect-video bg-black relative overflow-hidden flex items-center justify-center">
                       <iframe *ngIf="isYoutubeUrl(lesson.videoUrl)" 
                               [src]="getSafeYoutubeUrl(lesson.videoUrl)" 
@@ -1299,7 +1224,6 @@ interface AdminTeacherEarnings {
                       </div>
                     </div>
 
-                    <!-- Lesson Metadata -->
                     <div class="p-5">
                       <div class="flex items-center gap-2 mb-2">
                         <span class="w-6 h-6 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-400 font-black text-xs flex items-center justify-center">
@@ -1316,7 +1240,6 @@ interface AdminTeacherEarnings {
                     </div>
                   </div>
 
-                  <!-- Actions -->
                   <div class="p-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 bg-slate-50/50 dark:bg-slate-800/20">
                     <button (click)="openEditLessonModal(lesson)" 
                             class="flex-1 py-2 px-3 bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-900/50 text-amber-700 dark:text-amber-400 font-bold rounded-xl text-xs transition flex items-center justify-center gap-1.5 border border-amber-100 dark:border-amber-900/40 cursor-pointer">
@@ -1342,9 +1265,6 @@ interface AdminTeacherEarnings {
 
           </div>
 
-          <!-- ======================================================== -->
-          <!-- TAB 5: COURSE ENROLLEES VIEWER -->
-          <!-- ======================================================== -->
           <div *ngIf="activeTab === 'enrollees'" class="space-y-6 animate-fade-in">
             
             <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 lg:p-8 shadow-xs">
@@ -1444,12 +1364,8 @@ interface AdminTeacherEarnings {
 
           </div>
 
-          <!-- ======================================================== -->
-          <!-- TAB 6: PAID STUDENTS & REVENUE RECORDS (New Requirement 5) -->
-          <!-- ======================================================== -->
           <div *ngIf="activeTab === 'paid-students'" class="space-y-6 animate-fade-in">
             
-            <!-- Summary Header Banner -->
             <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 lg:p-8 shadow-xs">
               <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div>
@@ -1463,7 +1379,6 @@ interface AdminTeacherEarnings {
                   <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">{{ t[lang].paidStudentsDesc }}</p>
                 </div>
 
-                <!-- 4 Summary Badges: Paid Enrollments, Total Revenue, Platform 20%, Instructors 80% (Req 2) -->
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
                   <div class="p-3.5 bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/40 rounded-2xl text-center">
                     <p class="text-[11px] font-bold text-emerald-700 dark:text-emerald-400">{{ t[lang].totalPaidRecords }}</p>
@@ -1485,10 +1400,8 @@ interface AdminTeacherEarnings {
               </div>
             </div>
 
-            <!-- Controls bar with Timeframe Capsule Filter (Req 1), Specific Day Filter (Req 5), & Aligned Search (Req 3) -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div class="flex flex-wrap items-center gap-2">
-                <!-- Timeframe Capsule Filter Pills (Matching image) -->
                 <div class="bg-white dark:bg-slate-900 rounded-full p-1.5 border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center gap-1 self-start sm:self-auto">
                   <button (click)="setPaidTimeframe('7d')"
                           [ngClass]="paidStudentsTimeframe === '7d' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'"
@@ -1512,7 +1425,6 @@ interface AdminTeacherEarnings {
                   </button>
                 </div>
 
-                <!-- Specific Day Filter (Req 5) -->
                 <div class="bg-white dark:bg-slate-900 rounded-full px-3 py-1.5 border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center gap-2">
                   <svg class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
@@ -1526,7 +1438,6 @@ interface AdminTeacherEarnings {
                 </div>
               </div>
 
-              <!-- Compact Clean Search Input -->
               <div class="relative w-full sm:w-72">
                 <span class="absolute inset-y-0 ltr:left-0 rtl:right-0 ltr:pl-3.5 rtl:pr-3.5 flex items-center pointer-events-none text-slate-400">
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1540,7 +1451,6 @@ interface AdminTeacherEarnings {
               </div>
             </div>
 
-            <!-- Paid Students Table -->
             <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
               <div class="overflow-x-auto">
                 <table class="w-full text-left text-sm" [dir]="lang === 'ar' ? 'rtl' : 'ltr'">
@@ -1602,12 +1512,8 @@ interface AdminTeacherEarnings {
 
           </div>
 
-          <!-- ======================================================== -->
-          <!-- TAB 7: TEACHER EARNINGS (New Requirement)                -->
-          <!-- ======================================================== -->
           <div *ngIf="activeTab === 'teacher-earnings'" class="space-y-6 animate-fade-in">
             
-            <!-- Summary Header Banner -->
             <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 lg:p-8 shadow-xs">
               <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div>
@@ -1620,7 +1526,6 @@ interface AdminTeacherEarnings {
                   <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">{{ t[lang].teacherEarningsDesc }}</p>
                 </div>
 
-                <!-- 4 Summary Badges: Instructors Count, Total Paid, Teacher Dues (90%), Platform Dues (10%) -->
                 <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
                   <div class="p-3.5 bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 rounded-2xl text-center">
                     <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">{{ t[lang].totalTeachersCount }}</p>
@@ -1642,7 +1547,6 @@ interface AdminTeacherEarnings {
               </div>
             </div>
 
-            <!-- Controls bar with Search -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div class="relative flex-1 max-w-md">
                 <svg class="w-4 h-4 text-slate-400 absolute ltr:left-3.5 rtl:right-3.5 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1664,7 +1568,6 @@ interface AdminTeacherEarnings {
               </button>
             </div>
 
-            <!-- Teacher Earnings Table -->
             <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
               <div class="overflow-x-auto">
                 <table class="w-full text-left text-sm" [dir]="lang === 'ar' ? 'rtl' : 'ltr'">
@@ -1738,9 +1641,6 @@ interface AdminTeacherEarnings {
 
           </div>
 
-          <!-- ======================================================== -->
-          <!-- TAB 8: AUDIT LOGS (Removed refresh icon 🔄 per Req 4) -->
-          <!-- ======================================================== -->
           <div *ngIf="activeTab === 'logs'" class="space-y-6 animate-fade-in">
             
             <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 lg:p-8 shadow-xs">
@@ -1751,7 +1651,6 @@ interface AdminTeacherEarnings {
                 </div>
                 
                 <div class="flex flex-wrap items-center gap-3">
-                  <!-- Timeframe Capsule Filter Pills (Req 1) -->
                   <div class="bg-slate-50 dark:bg-slate-800/80 rounded-full p-1 border border-slate-200/80 dark:border-slate-700 shadow-xs flex items-center gap-1">
                     <button (click)="setLogsTimeframe('7d')"
                             [ngClass]="logsTimeframe === '7d' ? 'bg-indigo-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'"
@@ -1775,7 +1674,6 @@ interface AdminTeacherEarnings {
                     </button>
                   </div>
 
-                  <!-- Specific Day Filter (Req 5) -->
                   <div class="bg-slate-50 dark:bg-slate-800/80 rounded-full px-3 py-1.5 border border-slate-200/80 dark:border-slate-700 shadow-xs flex items-center gap-2">
                     <svg class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                       <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
@@ -1788,7 +1686,6 @@ interface AdminTeacherEarnings {
                     <button *ngIf="logsSelectedDate" (click)="logsSelectedDate = ''" class="w-4 h-4 rounded-full bg-slate-200 dark:bg-slate-700 hover:bg-rose-100 dark:hover:bg-rose-900/60 text-slate-500 dark:text-slate-300 hover:text-rose-600 flex items-center justify-center font-bold text-[10px]" title="{{ t[lang].clearDateFilter }}">✕</button>
                   </div>
 
-                  <!-- Compact Search Bar -->
                   <div class="relative w-64">
                     <span class="absolute inset-y-0 ltr:left-0 rtl:right-0 ltr:pl-3.5 rtl:pr-3.5 flex items-center pointer-events-none text-slate-400">
                       <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1802,7 +1699,6 @@ interface AdminTeacherEarnings {
                 </div>
               </div>
 
-              <!-- Logs Table -->
               <div class="overflow-x-auto">
                 <table class="w-full text-left text-sm" [dir]="lang === 'ar' ? 'rtl' : 'ltr'">
                   <thead class="bg-slate-50 dark:bg-slate-800/60 border-b border-slate-200/80 dark:border-slate-800 text-xs font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">
@@ -1844,9 +1740,6 @@ interface AdminTeacherEarnings {
 
           </div>
 
-          <!-- ======================================================== -->
-          <!-- TAB 8: ADMIN ACCOUNT SETTINGS (New Requirement 8) -->
-          <!-- ======================================================== -->
           <div *ngIf="activeTab === 'settings'" class="space-y-6 animate-fade-in max-w-3xl mx-auto">
             
             <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 lg:p-8 shadow-xs">
@@ -1911,9 +1804,6 @@ interface AdminTeacherEarnings {
         </main>
       </div>
 
-      <!-- ======================================================== -->
-      <!-- MODAL: ADD / EDIT STUDENT -->
-      <!-- ======================================================== -->
       <div *ngIf="showStudentModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 animate-fade-in">
         <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-lg w-full p-6 sm:p-8 animate-fade-in max-h-[90vh] overflow-y-auto">
           <div class="flex items-center justify-between mb-6">
@@ -1981,9 +1871,6 @@ interface AdminTeacherEarnings {
         </div>
       </div>
 
-      <!-- ======================================================== -->
-      <!-- MODAL: ADD / EDIT INSTRUCTOR -->
-      <!-- ======================================================== -->
       <div *ngIf="showInstructorModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 animate-fade-in">
         <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-lg w-full p-6 sm:p-8 animate-fade-in max-h-[90vh] overflow-y-auto">
           <div class="flex items-center justify-between mb-6">
@@ -2056,9 +1943,6 @@ interface AdminTeacherEarnings {
         </div>
       </div>
 
-      <!-- ======================================================== -->
-      <!-- MODAL: ADD / EDIT COURSE -->
-      <!-- ======================================================== -->
       <div *ngIf="showCourseModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 animate-fade-in">
         <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-lg w-full p-6 sm:p-8 animate-fade-in max-h-[90vh] overflow-y-auto">
           <div class="flex items-center justify-between mb-6">
@@ -2088,7 +1972,6 @@ interface AdminTeacherEarnings {
 
             <div>
               <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">{{ t[lang].instructor }} <span class="text-rose-500">*</span></label>
-              <!-- Locked display when editing course (Req 7A) -->
               <div *ngIf="isEditingCourse" class="w-full px-4 py-2.5 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-bold text-slate-700 dark:text-slate-300 flex items-center justify-between cursor-not-allowed select-none">
                 <span>{{ getSelectedCourseInstructorName() }}</span>
                 <span class="text-[11px] px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-700 text-slate-500 dark:text-slate-400 font-semibold flex items-center gap-1">
@@ -2110,7 +1993,6 @@ interface AdminTeacherEarnings {
               <textarea formControlName="description" rows="3" placeholder="{{ t[lang].descPlaceholder }}" class="w-full px-4 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 text-sm font-medium outline-none"></textarea>
             </div>
 
-            <!-- Image Upload from Device (Req 7B) -->
             <div>
               <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">{{ t[lang].courseCoverImage }}</label>
               <input type="file" #coverFileInput (change)="onCoverImageSelected($event)" accept="image/*" class="hidden">
@@ -2157,7 +2039,6 @@ interface AdminTeacherEarnings {
               </div>
             </div>
 
-            <!-- Pricing and Discount inputs with Req 7C validation & duplicate % removed -->
             <div class="grid grid-cols-2 gap-3" *ngIf="!courseForm.get('isFree')?.value">
               <div>
                 <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">{{ t[lang].price }} (EGP) <span class="text-rose-500">*</span></label>
@@ -2179,9 +2060,6 @@ interface AdminTeacherEarnings {
         </div>
       </div>
 
-      <!-- ======================================================== -->
-      <!-- MODAL: REASSIGN INSTRUCTOR -->
-      <!-- ======================================================== -->
       <div *ngIf="showAssignModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 animate-fade-in">
         <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-md w-full p-6 sm:p-8 animate-fade-in">
           <div class="flex items-center justify-between mb-6">
@@ -2211,9 +2089,6 @@ interface AdminTeacherEarnings {
         </div>
       </div>
 
-      <!-- ======================================================== -->
-      <!-- MODAL: ENROLL STUDENT INTO COURSE -->
-      <!-- ======================================================== -->
       <div *ngIf="showEnrollModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 animate-fade-in">
         <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-md w-full p-6 sm:p-8 animate-fade-in">
           <div class="flex items-center justify-between mb-6">
@@ -2243,9 +2118,6 @@ interface AdminTeacherEarnings {
         </div>
       </div>
 
-      <!-- ======================================================== -->
-      <!-- MODAL: CROP ADMIN AVATAR -->
-      <!-- ======================================================== -->
       <div *ngIf="showCropModal" class="fixed inset-0 z-[120] flex items-center justify-center bg-slate-900/80 backdrop-blur-sm px-4 animate-fade-in">
         <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 w-full max-w-lg border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col items-center animate-scale-in">
           <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-6">{{ lang === 'ar' ? 'تعديل الصورة الشخصية' : 'Crop Profile Picture' }}</h3>
@@ -2284,9 +2156,6 @@ interface AdminTeacherEarnings {
         </div>
       </div>
 
-      <!-- ======================================================== -->
-      <!-- MODAL: CONFIRM DELETE (REUSABLE, without emojis) -->
-      <!-- ======================================================== -->
       <div *ngIf="showConfirmModal" class="fixed inset-0 z-[120] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 animate-fade-in">
         <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 lg:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-sm text-center animate-scale-in">
           <div class="w-16 h-16 rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto mb-4">
@@ -2307,9 +2176,6 @@ interface AdminTeacherEarnings {
         </div>
       </div>
 
-      <!-- ======================================================== -->
-      <!-- MODAL: ADD / EDIT LESSON (Req 4) -->
-      <!-- ======================================================== -->
       <div *ngIf="showLessonModal" class="fixed inset-0 z-[110] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 animate-fade-in overflow-y-auto">
         <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 lg:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-xl max-h-[90vh] overflow-y-auto animate-scale-in">
           
@@ -2340,7 +2206,6 @@ interface AdminTeacherEarnings {
                         class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm font-medium text-slate-900 dark:text-white outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
             </div>
 
-            <!-- Video Link (URL) -->
             <div class="space-y-2">
               <label class="block text-xs font-bold text-slate-700 dark:text-slate-300">{{ t[lang].lessonVideo }} (URL)</label>
               <input type="text" formControlName="videoUrl" 
@@ -2368,9 +2233,6 @@ interface AdminTeacherEarnings {
         </div>
       </div>
 
-      <!-- ======================================================== -->
-      <!-- MODAL: DELETE LESSON CONFIRMATION (Req 4) -->
-      <!-- ======================================================== -->
       <div *ngIf="showDeleteLessonModal" class="fixed inset-0 z-[120] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 animate-fade-in">
         <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 lg:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl w-full max-w-sm text-center animate-scale-in">
           <div class="w-16 h-16 rounded-full bg-rose-100 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto mb-4">
@@ -2415,7 +2277,6 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
   teacherEarnings: AdminTeacherEarnings[] = [];
   auditLogs: AdminAuditLog[] = [];
 
-  // Filter & Search states
   studentSearch = '';
   instructorSearch = '';
   instructorCourseSearch = '';
@@ -2424,7 +2285,6 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
   teacherEarningsSearch = '';
   logSearch = '';
 
-  // Timeframe filter for Overview
   selectedTimeframe = 'all';
   timeframeOptions = [
     { id: '7days', labelEn: '7 Days', labelAr: '7 أيام' },
@@ -2433,7 +2293,6 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
     { id: 'all', labelEn: 'All Time', labelAr: 'الكل' }
   ];
 
-  // Courses View Flow: 'instructors' | 'instructor-courses' | 'all' | 'course-lessons' | 'student-courses' (Req 10 & Req 4)
   courseViewMode: 'instructors' | 'instructor-courses' | 'all' | 'course-lessons' | 'student-courses' = 'instructors';
   selectedInstructorForCourses: AdminUser | null = null;
   selectedInstructorIdForCourses: number | null = null;
@@ -2441,7 +2300,6 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
   selectedStudentIdForCourses: number | null = null;
   studentCourses: AdminCourse[] = [];
 
-  // Lesson Management (Req 4)
   selectedCourseForLessons: AdminCourse | null = null;
   adminCourseLessons: any[] = [];
   isLoadingLessons = false;
@@ -2454,23 +2312,18 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
   showDeleteLessonModal = false;
   lessonToDelete: any = null;
 
-  // Notifications state (Req 5)
   notifications: AdminNotification[] = [];
   unreadNotificationsCount = 0;
   showNotificationsDropdown = false;
 
-  // Top items expand states (Req 3)
   showAllTopCourses = false;
   showAllTopInstructors = false;
 
-  // Specific day filter states (Req 5)
   paidStudentsSelectedDate = '';
   logsSelectedDate = '';
 
-  // Cover image uploading state (Req 7B)
   isUploadingCover = false;
 
-  // Admin avatar crop modal states
   showCropModal = false;
   cropImageSrc: string | null = null;
   zoom = 1;
@@ -2483,23 +2336,18 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
   baseImageH = 0;
   isUploadingAvatar = false;
 
-  // Timeframe filter for Paid Students (Req 1)
   paidStudentsTimeframe: '7d' | '30d' | '1y' | 'all' = 'all';
 
-  // Timeframe filter for Audit Logs (Req 1)
   logsTimeframe: '7d' | '30d' | '1y' | 'all' = 'all';
 
-  // Enrollee state
   selectedCourseIdForEnrollees: number | null = null;
   studentIdToEnroll: number | null = null;
 
-  // Forms
   studentForm: FormGroup;
   instructorForm: FormGroup;
   courseForm: FormGroup;
   adminProfileForm: FormGroup;
 
-  // Modal states
   showStudentModal = false;
   isEditingStudent = false;
   selectedStudentId: number | null = null;
@@ -2519,17 +2367,14 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
 
   showEnrollModal = false;
 
-  // Confirmation modal
   showConfirmModal = false;
   confirmTitle = '';
   confirmMessage = '';
   confirmCallback: (() => void) | null = null;
 
-  // Toast
   toastMessage = '';
   toastType: 'success' | 'error' = 'success';
 
-  // Chart instances
   revenueChart: any = null;
   distributionChart: any = null;
 
@@ -2971,7 +2816,6 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
   }
 
   ngOnInit() {
-    // 1. Language subscription
     this.langService.currentLang$.subscribe(l => {
       this.lang = l;
       if (this.activeTab === 'overview') {
@@ -2979,7 +2823,6 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
       }
     });
 
-    // 2. Auth & Admin Role Check
     const token = localStorage.getItem('token');
     const role = localStorage.getItem('userRole');
     const roleStr = String(role || '').toLowerCase();
@@ -3004,7 +2847,6 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
       return;
     }
 
-    // Extract admin name from token
     try {
       const payload = token.split('.')[1];
       const decoded = JSON.parse(atob(payload));
@@ -3013,7 +2855,6 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
       this.adminName = 'Super Admin';
     }
 
-    // 3. Navigation optimization: Subscribe to queryParams (Req 2)
     this.route.queryParams.subscribe(params => {
       const tab = params['tab'] || 'overview';
       if (this.activeTab !== tab) {
@@ -3060,11 +2901,9 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
         }
       }
 
-      // Load data corresponding to the active tab
       this.loadTabState(tab);
     });
 
-    // Initial data fetches
     this.fetchAdminProfile();
     this.loadStats();
     this.fetchStudents();
@@ -3169,7 +3008,6 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
     this.logsSelectedDate = '';
   }
 
-  // NAVIGATION FLOW OPTIMIZATION (Req 2 & Req 7):
   switchTab(tab: string, extraParams: any = {}) {
     this.isMobileSidebarOpen = false;
     this.clearAllSearches();
@@ -3185,7 +3023,6 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
     });
   }
 
-  // Cover image upload from device (Req 7B)
   onCoverImageSelected(event: any) {
     const file = event.target?.files?.[0];
     if (!file) return;
@@ -3298,9 +3135,6 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
     }
   }
 
-  // ==========================================
-  // 1. STATS, TIMEFRAME & CHARTS (Req 6 & 7)
-  // ==========================================
   setTimeframe(tf: string) {
     this.selectedTimeframe = tf;
     this.loadStats();
@@ -3353,7 +3187,6 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
 
     this.destroyCharts();
 
-    // Chart 1: Revenue & Enrollment Trend
     const ctx1 = document.getElementById('adminRevenueTrendChart') as HTMLCanvasElement;
     if (ctx1) {
       const labels = this.stats.chartLabels || ['May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'];
@@ -3427,7 +3260,6 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
       });
     }
 
-    // Chart 2: Course Distribution Doughnut (Paid vs Free)
     const ctx2 = document.getElementById('adminCourseDistributionChart') as HTMLCanvasElement;
     if (ctx2) {
       const paidCount = this.stats.paidCoursesCount || 0;
@@ -3462,9 +3294,6 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
     }
   }
 
-  // ==========================================
-  // 2. STUDENTS MANAGEMENT
-  // ==========================================
   fetchStudents() {
     this.isLoading = true;
     const url = this.studentSearch.trim()
@@ -3516,7 +3345,6 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
     const formVal = this.studentForm.value;
 
     if (this.isEditingStudent && this.selectedStudentId) {
-      // Req 10: Admin cannot alter email, phone, or password when editing
       const payload: any = {
         username: formVal.username,
         totalXP: +formVal.totalXP || 0
@@ -3559,9 +3387,6 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
     }
   }
 
-  // ==========================================
-  // 3. INSTRUCTORS MANAGEMENT
-  // ==========================================
   fetchInstructors() {
     this.isLoading = true;
     const url = this.instructorSearch.trim()
@@ -3615,7 +3440,6 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
     const formVal = this.instructorForm.value;
 
     if (this.isEditingInstructor && this.selectedInstructorId) {
-      // Req 10: Admin cannot alter email, phone, or password when editing
       const payload: any = {
         username: formVal.username,
         specialization: formVal.specialization,
@@ -3661,9 +3485,6 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
     }
   }
 
-  // ==========================================
-  // 4. COURSES FLOW (Req 10: Instructor first, All courses button)
-  // ==========================================
   fetchCourses() {
     this.isLoading = true;
     this.http.get<AdminCourse[]>(`${this.apiUrl}/courses`, { headers: this.getHeaders() }).subscribe({
@@ -3805,13 +3626,11 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
     const price = +formVal.price || 0;
     const discount = +formVal.discountPercentage || 0;
 
-    // Price validation: must be greater than zero when paid
     if (!isFree && price <= 0) {
       this.courseModalError = this.t[this.lang].priceValidationErr;
       return;
     }
 
-    // Discount validation: must be between 0 and 100%
     if (discount < 0 || discount > 100) {
       this.courseModalError = this.t[this.lang].discountValidationErr;
       return;
@@ -3918,9 +3737,6 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
     this.showConfirmModal = true;
   }
 
-  // ==========================================
-  // 5. COURSE ENROLLEES
-  // ==========================================
   viewCourseEnrollees(course: AdminCourse) {
     this.selectedCourseIdForEnrollees = course.id;
     this.switchTab('enrollees', { courseId: course.id });
@@ -4006,9 +3822,6 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
     this.showConfirmModal = true;
   }
 
-  // ==========================================
-  // 6. PAID STUDENTS (Req 5)
-  // ==========================================
   fetchPaidStudents() {
     this.isLoading = true;
     const url = this.paidStudentsSearch.trim()
@@ -4047,7 +3860,6 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
       });
     }
 
-    // Req 5: Filter for specific selected day
     if (this.paidStudentsSelectedDate) {
       list = list.filter(item => {
         if (!item.enrolledAt) return false;
@@ -4083,9 +3895,6 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
     return Math.round(this.calculateTotalPaidRevenue() * 0.90);
   }
 
-  // ==========================================
-  // 6B. TEACHER EARNINGS (Requirement 1 & 2)
-  // ==========================================
   fetchTeacherEarnings() {
     this.isLoadingTeacherEarnings = true;
     this.http.get<AdminTeacherEarnings[]>(`${this.apiUrl}/teacher-earnings`, { headers: this.getHeaders() }).subscribe({
@@ -4125,9 +3934,6 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
     return this.filteredTeacherEarnings.reduce((acc, curr) => acc + (curr.platformDues || 0), 0);
   }
 
-  // ==========================================
-  // 7. DELETE USERS (Generic)
-  // ==========================================
   openDeleteUserConfirm(user: AdminUser, type: 'Student' | 'Instructor') {
     this.confirmTitle = this.lang === 'ar' 
       ? `حذف ${type === 'Student' ? 'الطالب' : 'المعلم'}` 
@@ -4164,9 +3970,6 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
     }
   }
 
-  // ==========================================
-  // 8. AUDIT LOGS
-  // ==========================================
   fetchAuditLogs() {
     this.isLoading = true;
     this.http.get<AdminAuditLog[]>(`${this.apiUrl}/logs?limit=100`, { headers: this.getHeaders() }).subscribe({
@@ -4201,7 +4004,6 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
       });
     }
 
-    // Req 5: Filter for specific selected day
     if (this.logsSelectedDate) {
       list = list.filter(item => {
         if (!item.timestamp) return false;
@@ -4225,9 +4027,6 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
     return list;
   }
 
-  // ==========================================
-  // 9. ADMIN ACCOUNT PROFILE SETTINGS (Req 8)
-  // ==========================================
   fetchAdminProfile() {
     this.http.get<AdminProfile>(`${this.apiUrl}/profile`, { headers: this.getHeaders() }).subscribe({
       next: (res) => {
@@ -4261,7 +4060,6 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
         this.showToast(this.lang === 'ar' ? 'تم حفظ التعديلات بنجاح' : 'Profile updated successfully.', 'success');
         this.fetchAdminProfile();
         this.adminProfileForm.patchValue({ newPassword: '' });
-        // Requirement 6: Return to Overview when editing profile
         this.switchTab('overview');
       },
       error: (err) => {
@@ -4379,9 +4177,6 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
     img.src = this.cropImageSrc as string;
   }
 
-  // ==========================================
-  // 10. NOTIFICATIONS SYSTEM (Req 5)
-  // ==========================================
   toggleNotifications() {
     this.showNotificationsDropdown = !this.showNotificationsDropdown;
     if (this.showNotificationsDropdown) {
@@ -4436,7 +4231,6 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
   translateLegacyNotification(message: string, targetLang: 'ar' | 'en'): string {
     if (!message) return '';
 
-    // Live session notification
     if (message.includes('بدأ المعلم') || message.includes('started a live session')) {
       if (targetLang === 'en') {
         return message
@@ -4453,20 +4247,16 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
       }
     }
 
-    // Extract student & course inside quotes: 'Student' ... 'Course'
     const quotes = [...message.matchAll(/'([^']+)'/g)].map(m => m[1]);
     const student = quotes[0] || '';
     const course = quotes[1] || '';
 
-    // Amount: بمبلغ 108.00 ج.م or for 108.00 EGP
     const amountMatch = message.match(/(?:بمبلغ|for)\s*([\d\.]+)\s*(?:ج\.م|EGP)/i);
     const amount = amountMatch ? amountMatch[1] : '';
 
-    // Profit: أرباحك: 86.40 ج.م or profit: 86.40 EGP
     const profitMatch = message.match(/(?:أرباحك|profit):\s*([\d\.]+)\s*(?:ج\.م|EGP)/i);
     const profit = profitMatch ? profitMatch[1] : '';
 
-    // Platform share & instructor share:
     const platformMatch = message.match(/نسبة المنصة:\s*([\d\.]+)\s*ج\.م/);
     const platformShare = platformMatch ? platformMatch[1] : '';
     const instShareMatch = message.match(/نسبة المعلم:\s*([\d\.]+)\s*ج\.م/);
@@ -4715,7 +4505,6 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
       return text;
     }
 
-    // Legacy un-delimited notifications
     if (message.includes('بدأ المعلم') || message.includes('started a live session') ||
         message.includes('طالب جديد انضم') || message.includes('New student enrolled') ||
         message.includes('تم تسجيل الطالب') || message.includes('قام الطالب')) {
@@ -4739,9 +4528,6 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
     }
   }
 
-  // ==========================================
-  // 11. DATE & TIME HELPERS (Req 4: Local laptop time)
-  // ==========================================
   ensureUtcDate(dateVal: any): Date {
     if (!dateVal) return new Date();
     if (dateVal instanceof Date) return dateVal;
@@ -4789,9 +4575,6 @@ export class AdminDashboardComponent implements OnInit, AfterViewInit, OnDestroy
     return this.lang === 'ar' ? `منذ ${diffDays} يوم` : `${diffDays}d ago`;
   }
 
-  // ==========================================
-  // LESSON MANAGEMENT (Req 4)
-  // ==========================================
   viewCourseLessons(course: AdminCourse) {
     this.selectedCourseForLessons = course;
     this.courseViewMode = 'course-lessons';

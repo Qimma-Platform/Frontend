@@ -11,7 +11,6 @@ import { LanguageService } from '../services/language.service';
   template: `
     <div class="bg-[#F4F7FE] dark:bg-[#0B0F19] text-slate-800 dark:text-slate-100 min-h-screen flex w-full relative" [dir]="lang === 'ar' ? 'rtl' : 'ltr'">
       
-      <!-- القائمة الجانبية (Sidebar) الموحدة -->
       <aside class="w-64 bg-[#130E35] dark:bg-slate-900 border-e border-indigo-950 dark:border-slate-800 text-white flex flex-col fixed h-screen z-40 hidden lg:flex">
         <div class="p-6 flex items-center gap-3 border-b border-white/10 dark:border-slate-800">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-400 to-purple-500 flex items-center justify-center font-bold text-xl">Q</div>
@@ -29,7 +28,6 @@ import { LanguageService } from '../services/language.service';
       </aside>
 
       <div class="flex-1 ltr:lg:ml-64 rtl:lg:mr-64 min-h-screen flex flex-col">
-        <!-- Header -->
         <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30 px-6 py-4 flex items-center justify-between gap-4">
           <div class="flex items-center flex-1 gap-6">
             <h2 class="text-lg font-bold text-slate-800 dark:text-white lg:hidden">{{ t[lang].brand }}</h2>
@@ -63,18 +61,15 @@ import { LanguageService } from '../services/language.service';
                    [ngClass]="{'bg-indigo-50/30 dark:bg-indigo-950/20': i < 3}">
                 
                 <div class="flex items-center gap-4 sm:gap-6">
-                  <!-- الترتيب -->
                   <div class="w-8 sm:w-10 font-black text-center text-xl sm:text-2xl" 
                        [ngClass]="{'text-amber-500': i === 0, 'text-slate-400': i === 1, 'text-amber-700': i === 2, 'text-slate-300 dark:text-slate-600': i > 2}">
                     #{{ i + 1 }}
                   </div>
                   
-                  <!-- الصورة والاسم -->
                   <div class="flex items-center gap-3">
                     <div class="relative">
                       <img [src]="student.profileImage ? 'https://qimma.runasp.net' + student.profileImage : ('https://api.dicebear.com/7.x/avataaars/svg?seed=' + student.username)" 
                            class="w-10 h-10 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-white dark:border-slate-700 shadow-sm">
-                      <!-- تاج لصاحب المركز الأول -->
                       <span *ngIf="i === 0" class="absolute -top-3 -right-2 text-xl drop-shadow-sm">👑</span>
                     </div>
                     <div class="min-w-0">
@@ -84,7 +79,6 @@ import { LanguageService } from '../services/language.service';
                   </div>
                 </div>
 
-                <!-- النقاط -->
                 <div class="bg-indigo-50 dark:bg-indigo-950/40 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl border border-indigo-100/50 dark:border-indigo-900/40 flex items-center gap-2">
                   <span class="text-indigo-600 dark:text-indigo-400 text-sm sm:text-base">⚡</span>
                   <span class="font-black text-indigo-700 dark:text-indigo-300 text-sm sm:text-lg">{{ student.totalXP }} <span class="text-xs font-semibold text-indigo-500 dark:text-indigo-400">XP</span></span>

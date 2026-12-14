@@ -77,7 +77,6 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
           
           <div class="flex-1 overflow-y-auto p-6 lg:p-8 space-y-6 flex flex-col pb-16">
             
-            <!-- Loading Skeleton -->
             <div *ngIf="isLoading" class="space-y-6">
               <div class="space-y-4">
                 <div class="h-6 w-24 bg-indigo-50 dark:bg-indigo-950/40 rounded-lg animate-pulse"></div>
@@ -92,9 +91,7 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
               </div>
             </div>
 
-            <!-- Active Lesson View: Instructions & Details FIRST, Video BELOW -->
             <ng-container *ngIf="!isLoading && currentLesson">
-              <!-- 1. Lesson Header, Description & Completion Actions (First at Top) -->
               <div class="space-y-4">
                 <div class="flex items-center justify-between flex-wrap gap-3">
                   <span class="px-3 py-1 bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-indigo-400 font-bold text-xs rounded-lg inline-block">
@@ -121,15 +118,12 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
                 </div>
               </div>
 
-              <!-- 2. Video Player Container (Below the Instructions and Details) -->
               <div #videoContainer class="relative w-full aspect-video bg-black rounded-2xl overflow-hidden group select-none shadow-md mt-2" (contextmenu)="$event.preventDefault()">
                 
-                <!-- YouTube Video Mount Target -->
                 <div *ngIf="isYoutube" class="w-full h-full relative">
                   <div id="youtubePlayerElement" class="w-full h-full"></div>
                 </div>
 
-                <!-- Standard HTML5 Video Player -->
                 <video *ngIf="videoUrl && !isYoutube" #mediaPlayer [src]="videoUrl" 
                        class="w-full h-full object-contain cursor-pointer"
                        controlsList="nodownload noplaybackrate"
@@ -139,17 +133,14 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
                        (click)="togglePlay()">
                 </video>
 
-                <!-- Clickable overlay on video when playing to pause by clicking anywhere on video -->
                 <div *ngIf="videoUrl && isPlaying" (click)="togglePlay()" class="absolute inset-0 z-[5] cursor-pointer"></div>
 
-                <!-- Central Play Button when Paused -->
                 <div *ngIf="!isPlaying && videoUrl" (click)="togglePlay()" class="absolute inset-0 flex items-center justify-center bg-black/40 cursor-pointer transition-opacity z-10 group/play">
                   <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white flex items-center justify-center text-2xl sm:text-3xl shadow-2xl transform group-hover/play:scale-110 transition-all pl-1">
                     ▶
                   </div>
                 </div>
                 
-                <!-- Unified Custom Control Bar (For BOTH HTML5 and YouTube) -->
                 <div *ngIf="videoUrl" class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/95 via-black/70 to-transparent p-4 flex flex-col gap-2 transition-opacity duration-300 opacity-0 group-hover:opacity-100 z-20 pointer-events-none group-hover:pointer-events-auto">
                   
                   <input type="range" min="0" [max]="duration || 100" [value]="currentTime" (input)="onSeek($event)" class="w-full h-1.5 bg-slate-600/80 hover:bg-slate-500 rounded-lg appearance-none cursor-pointer accent-indigo-500 transition-all pointer-events-auto" dir="ltr">
@@ -195,7 +186,6 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
               </div>
             </ng-container>
 
-            <!-- No Lesson Selected Placeholder -->
             <div *ngIf="!isLoading && !currentLesson" class="w-full h-full flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 p-8 text-center flex-1 my-auto">
               <span class="text-6xl mb-4">📖</span>
               <h2 class="text-2xl font-bold text-slate-500 dark:text-slate-400">{{ t[lang].selectLesson }}</h2>
@@ -261,7 +251,6 @@ import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
                 {{ t[lang].noLessons }}
               </div>
 
-              <!-- Comprehensive Assessments in Playlist -->
               <div *ngIf="hasComprehensiveQuiz || comprehensiveAssignment" class="p-3 border-t border-slate-100 dark:border-slate-800 space-y-2 bg-slate-50/70 dark:bg-slate-900/70">
                 <div *ngIf="hasComprehensiveQuiz" class="p-3 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/80 rounded-xl flex items-center justify-between gap-3">
                   <div class="flex items-center gap-2.5 min-w-0">
@@ -445,7 +434,6 @@ export class CoursePlayerComponent implements OnInit, OnDestroy {
           }
         });
 
-        // Check for comprehensive course exam
         this.http.get<any>(`https://qimma.runasp.net/api/quiz/course-exam/${this.courseId}`).subscribe({
           next: (quiz: any) => {
             this.hasComprehensiveQuiz = quiz && quiz.questions && quiz.questions.length > 0;
@@ -455,7 +443,6 @@ export class CoursePlayerComponent implements OnInit, OnDestroy {
           }
         });
 
-        // Check for comprehensive course assignment
         const token = localStorage.getItem('token');
         const headers = token ? new HttpHeaders().set('Authorization', `Bearer ${token}`) : undefined;
         this.http.get<any[]>(`https://qimma.runasp.net/api/assignments/course/${this.courseId}`, { headers }).subscribe({

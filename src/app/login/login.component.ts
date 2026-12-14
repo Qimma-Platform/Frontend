@@ -15,9 +15,6 @@ import { isTokenExpired, clearUserSession } from '../auth.guard';
     <div class="min-h-screen bg-slate-50 dark:bg-[#090D16] text-slate-900 dark:text-slate-100 flex flex-col justify-between relative transition-colors duration-300 selection:bg-indigo-600 selection:text-white" 
          [dir]="currentLang === 'ar' ? 'rtl' : 'ltr'">
       
-      <!-- ========================================== -->
-      <!-- TOAST NOTIFICATION                         -->
-      <!-- ========================================== -->
       <div *ngIf="notification.message" 
            [ngClass]="{
              'bg-emerald-600 text-white shadow-emerald-600/30': notification.type === 'success', 
@@ -31,12 +28,8 @@ import { isTokenExpired, clearUserSession } from '../auth.guard';
         <span>{{ notification.message }}</span>
       </div>
 
-      <!-- ========================================== -->
-      <!-- TOP NAVIGATION BAR                         -->
-      <!-- ========================================== -->
       <header class="w-full px-6 lg:px-12 py-5 flex items-center justify-between relative z-30">
         
-        <!-- Back to Home Link / Brand -->
         <a routerLink="/" class="flex items-center gap-3 group cursor-pointer">
           <img src="assets/images/qimma-round.jpg" alt="Qimma Logo" 
                class="w-10 h-10 rounded-xl object-cover shadow-md shadow-indigo-600/20 group-hover:scale-105 transition-all border border-indigo-200 dark:border-indigo-900/60">
@@ -52,9 +45,7 @@ import { isTokenExpired, clearUserSession } from '../auth.guard';
           </div>
         </a>
 
-        <!-- Controls: Dark Mode & Language -->
         <div class="flex items-center gap-2.5">
-          <!-- Dark Mode Button -->
           <button (click)="toggleTheme()" 
                   [title]="isDark ? (currentLang === 'ar' ? 'الوضع النهاري' : 'Light Mode') : (currentLang === 'ar' ? 'الوضع الليلي' : 'Dark Mode')"
                   class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-amber-400 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 transition shadow-sm">
@@ -74,7 +65,6 @@ import { isTokenExpired, clearUserSession } from '../auth.guard';
             </svg>
           </button>
 
-          <!-- Language Switcher -->
           <button (click)="toggleLanguage()" 
                   class="px-3.5 py-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 text-indigo-700 dark:text-indigo-400 font-extrabold rounded-xl text-xs transition shadow-sm flex items-center gap-2">
             <svg class="w-4 h-4 text-indigo-600 dark:text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -87,26 +77,19 @@ import { isTokenExpired, clearUserSession } from '../auth.guard';
         </div>
       </header>
 
-      <!-- ========================================== -->
-      <!-- MAIN AUTH CONTAINER                        -->
-      <!-- ========================================== -->
       <main class="flex-1 flex items-center justify-center p-4 sm:p-6 lg:p-12 relative z-20">
         
-        <!-- Ambient Background Highlights -->
         <div class="absolute top-1/3 rtl:right-10 ltr:left-10 w-80 h-80 bg-indigo-500/10 dark:bg-indigo-600/15 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute bottom-1/4 rtl:left-10 ltr:right-10 w-80 h-80 bg-purple-500/10 dark:bg-purple-600/15 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="w-full max-w-5xl bg-white dark:bg-[#0c1220] rounded-[2.5rem] shadow-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[620px]">
           
-          <!-- LEFT BRANDING SIDEBAR (5 Columns on Desktop) -->
           <div class="hidden lg:flex lg:col-span-5 bg-[#100b2b] text-white flex-col justify-between p-10 relative overflow-hidden border-r rtl:border-l rtl:border-r-0 border-white/10">
             
-            <!-- Glowing gradient spheres in backdrop -->
             <div class="absolute -top-24 -left-24 w-80 h-80 bg-indigo-500/30 rounded-full blur-3xl pointer-events-none"></div>
             <div class="absolute -bottom-24 -right-24 w-80 h-80 bg-purple-500/30 rounded-full blur-3xl pointer-events-none"></div>
 
             <div class="relative z-10 space-y-6">
-              <!-- Official Round Logo -->
               <div class="flex items-center gap-3">
                 <img src="assets/images/qimma-round.jpg" alt="Qimma Brand" 
                      class="w-14 h-14 rounded-2xl object-cover shadow-xl shadow-indigo-500/30 border-2 border-white/20">
@@ -130,7 +113,6 @@ import { isTokenExpired, clearUserSession } from '../auth.guard';
               </div>
             </div>
 
-            <!-- Value Pillars -->
             <div class="relative z-10 space-y-3.5 my-8">
               <div class="flex items-center gap-3.5 bg-white/5 backdrop-blur-md p-3.5 rounded-2xl border border-white/10">
                 <div class="w-9 h-9 rounded-xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center shrink-0">
@@ -160,19 +142,16 @@ import { isTokenExpired, clearUserSession } from '../auth.guard';
               </div>
             </div>
 
-            <!-- Left Panel Footer -->
             <div class="relative z-10 pt-4 border-t border-white/10 text-center text-xs text-indigo-300/70 font-medium">
               <span>© {{ currentYear }} {{ currentLang === 'ar' ? 'منصة قِمَّـة التعليمية' : 'Qimma E-Learning Platform' }}</span>
             </div>
 
           </div>
 
-          <!-- RIGHT FORM PANEL (7 Columns on Desktop) -->
           <div class="lg:col-span-7 flex flex-col justify-center p-6 sm:p-10 lg:p-12 relative bg-white dark:bg-[#0c1220]">
             
             <div class="w-full max-w-md mx-auto">
               
-              <!-- Tab Switcher: Login / Sign Up -->
               <div *ngIf="currentMode === 'login' || currentMode === 'signup'" 
                    class="flex p-1.5 bg-slate-100 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700/80 rounded-2xl mb-8">
                 <button (click)="switchMode('login')" 
@@ -205,9 +184,6 @@ import { isTokenExpired, clearUserSession } from '../auth.guard';
                 </button>
               </div>
 
-              <!-- ========================================== -->
-              <!-- 1. LOGIN FORM                              -->
-              <!-- ========================================== -->
               <form *ngIf="currentMode === 'login'" [formGroup]="loginForm" (ngSubmit)="onLoginSubmit()" class="space-y-5 animate-fade-in">
                 
                 <div class="mb-6">
@@ -219,7 +195,6 @@ import { isTokenExpired, clearUserSession } from '../auth.guard';
                   </p>
                 </div>
 
-                <!-- Email Input -->
                 <div>
                   <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     {{ content[currentLang].emailLabel }}
@@ -234,7 +209,6 @@ import { isTokenExpired, clearUserSession } from '../auth.guard';
                   </p>
                 </div>
 
-                <!-- Password Input -->
                 <div>
                   <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     {{ content[currentLang].passwordLabel }}
@@ -251,7 +225,6 @@ import { isTokenExpired, clearUserSession } from '../auth.guard';
                   </div>
                 </div>
 
-                <!-- Remember Me & Forgot Password -->
                 <div class="flex items-center justify-between text-xs pt-1">
                   <label class="flex items-center gap-2 cursor-pointer">
                     <input type="checkbox" formControlName="rememberMe" class="w-4 h-4 text-indigo-600 rounded border-slate-300 dark:border-slate-700 dark:bg-slate-800 focus:ring-indigo-500">
@@ -262,14 +235,12 @@ import { isTokenExpired, clearUserSession } from '../auth.guard';
                   </a>
                 </div>
 
-                <!-- Submit Button -->
                 <button type="submit" [disabled]="loginForm.invalid || isLoggingIn" 
                         class="w-full py-4 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-black text-sm rounded-2xl transition shadow-lg shadow-indigo-600/30 hover:shadow-indigo-600/50 disabled:opacity-50 mt-6 flex items-center justify-center gap-2 cursor-pointer">
                   <svg *ngIf="isLoggingIn" class="animate-spin h-5 w-5 text-white" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
                   <span>{{ content[currentLang].loginBtn }}</span>
                 </button>
 
-                <!-- Quick Switch helper -->
                 <p class="text-center text-xs text-slate-600 dark:text-slate-300 pt-2 font-medium">
                   {{ content[currentLang].noAccount }}
                   <a (click)="switchMode('signup')" class="font-black text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer ml-1 rtl:mr-1">
@@ -279,9 +250,6 @@ import { isTokenExpired, clearUserSession } from '../auth.guard';
 
               </form>
 
-              <!-- ========================================== -->
-              <!-- 2. CREATE ACCOUNT (SIGN UP) FORM           -->
-              <!-- ========================================== -->
               <form *ngIf="currentMode === 'signup'" [formGroup]="signupForm" (ngSubmit)="onSignupSubmit()" class="space-y-4 animate-fade-in">
                 
                 <div class="mb-4">
@@ -293,7 +261,6 @@ import { isTokenExpired, clearUserSession } from '../auth.guard';
                   </p>
                 </div>
 
-                <!-- Account Type Role Selector (Student / Teacher) -->
                 <div>
                   <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
                     {{ content[currentLang].accountTypeLabel }}
@@ -316,7 +283,6 @@ import { isTokenExpired, clearUserSession } from '../auth.guard';
                   </div>
                 </div>
 
-                <!-- Full Name -->
                 <div>
                   <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     {{ content[currentLang].nameLabel }}
@@ -325,7 +291,6 @@ import { isTokenExpired, clearUserSession } from '../auth.guard';
                          class="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 font-medium transition text-sm text-slate-900 dark:text-white placeholder:text-slate-400">
                 </div>
 
-                <!-- Grade Level (Only for Students) -->
                 <div *ngIf="signupForm.get('role')?.value === 0" class="animate-fade-in">
                   <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     {{ content[currentLang].gradeLevelLabel }}
@@ -339,7 +304,6 @@ import { isTokenExpired, clearUserSession } from '../auth.guard';
                   </select>
                 </div>
 
-                <!-- Email -->
                 <div>
                   <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     {{ content[currentLang].emailLabel }}
@@ -352,7 +316,6 @@ import { isTokenExpired, clearUserSession } from '../auth.guard';
                   </p>
                 </div>
 
-                <!-- Password -->
                 <div>
                   <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">
                     {{ content[currentLang].passwordLabel }}
@@ -368,7 +331,6 @@ import { isTokenExpired, clearUserSession } from '../auth.guard';
                     </button>
                   </div>
 
-                  <!-- Password Strength Meter -->
                   <div class="mt-2 flex gap-1.5">
                     <div class="h-1 flex-1 rounded-full transition-colors duration-300" [ngClass]="reqLength ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-slate-700'"></div>
                     <div class="h-1 flex-1 rounded-full transition-colors duration-300" [ngClass]="reqCase ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-slate-700'"></div>
@@ -376,7 +338,6 @@ import { isTokenExpired, clearUserSession } from '../auth.guard';
                     <div class="h-1 flex-1 rounded-full transition-colors duration-300" [ngClass]="reqSpecial ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-slate-700'"></div>
                   </div>
 
-                  <!-- Sequential Checklist -->
                   <div class="grid grid-cols-2 gap-2 mt-2 text-[10px]">
                     <div class="flex items-center gap-1.5" [ngClass]="reqLength ? 'text-emerald-600 dark:text-emerald-400 font-bold' : 'text-slate-400'">
                       <span>{{ reqLength ? '✓' : '○' }}</span>
@@ -397,7 +358,6 @@ import { isTokenExpired, clearUserSession } from '../auth.guard';
                   </div>
                 </div>
 
-                <!-- Submit Sign Up Button -->
                 <button type="submit" 
                         [disabled]="signupForm.invalid || !isPasswordStrong || isSigningUp" 
                         class="w-full py-4 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-black text-sm rounded-2xl transition shadow-lg shadow-indigo-600/30 hover:shadow-indigo-600/50 disabled:opacity-50 mt-4 flex items-center justify-center gap-2 cursor-pointer">
@@ -414,9 +374,6 @@ import { isTokenExpired, clearUserSession } from '../auth.guard';
 
               </form>
 
-              <!-- ========================================== -->
-              <!-- 3. OTP VERIFICATION FORM                   -->
-              <!-- ========================================== -->
               <form *ngIf="currentMode === 'otp'" [formGroup]="otpForm" (ngSubmit)="onOtpSubmit()" class="space-y-6 text-center animate-fade-in py-4">
                 
                 <div class="w-16 h-16 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto shadow-inner">
@@ -456,9 +413,6 @@ import { isTokenExpired, clearUserSession } from '../auth.guard';
 
               </form>
 
-              <!-- ========================================== -->
-              <!-- 4. FORGOT PASSWORD FORM                    -->
-              <!-- ========================================== -->
               <form *ngIf="currentMode === 'forgot'" [formGroup]="forgotForm" (ngSubmit)="onForgotSubmit()" class="space-y-5 animate-fade-in py-4">
                 
                 <div class="w-16 h-16 rounded-2xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center mx-auto shadow-inner">
@@ -510,9 +464,6 @@ import { isTokenExpired, clearUserSession } from '../auth.guard';
 
       </main>
 
-      <!-- ========================================== -->
-      <!-- WHATSAPP DIRECT SUPPORT BUTTON (Req 3a)    -->
-      <!-- ========================================== -->
       <a href="https://wa.me/201020653195" target="_blank" 
          class="fixed bottom-6 rtl:left-6 ltr:right-6 z-[60] bg-[#25D366] hover:bg-[#20bd5a] text-white w-14 h-14 rounded-full shadow-2xl hover:scale-110 hover:shadow-green-500/50 transition-all flex items-center justify-center group" 
          [title]="currentLang === 'ar' ? 'الدعم الفني' : 'Support'">
@@ -524,9 +475,6 @@ import { isTokenExpired, clearUserSession } from '../auth.guard';
         </span>
       </a>
 
-      <!-- ========================================== -->
-      <!-- BOTTOM FOOTER NOTE                         -->
-      <!-- ========================================== -->
       <footer class="w-full py-4 text-center text-xs text-slate-600 dark:text-slate-300 relative z-20">
         © 2026 {{ currentLang === 'ar' ? 'منصة قِمَّـة التعليمية (Qimma). جميع الحقوق محفوظة.' : 'Qimma E-Learning Platform. All Rights Reserved.' }}
       </footer>
@@ -699,7 +647,6 @@ export class LoginComponent implements OnInit {
   ngOnInit() {
     this.langService.currentLang$.subscribe(l => this.currentLang = l);
 
-    // 1. Kick authenticated users back to their dashboard so they can't access login page.
     const token = localStorage.getItem('token');
     if (token && !isTokenExpired(token)) {
        const role = localStorage.getItem('userRole');
@@ -715,7 +662,6 @@ export class LoginComponent implements OnInit {
        clearUserSession();
     }
 
-    // 2. Track URL Parameters for Tab / Mode sync
     this.route.queryParams.subscribe(params => {
       if (params['reset'] === 'success') {
         this.showToast(this.currentLang === 'ar' ? 'تم إعادة تعيين كلمة المرور بنجاح! يمكنك الآن تسجيل الدخول.' : 'Password reset successfully! You can now log in.', 'success');

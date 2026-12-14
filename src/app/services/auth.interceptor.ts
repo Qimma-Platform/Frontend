@@ -10,7 +10,6 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   let authReq = req;
 
-  // Attach token if valid and not already attached
   if (token && !isTokenExpired(token) && !req.headers.has('Authorization')) {
     authReq = req.clone({
       setHeaders: {
@@ -28,11 +27,9 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
         clearUserSession();
 
-        // Only redirect to admin-portal if user was an admin AND on an admin route
         if ((roleStr === '2' || roleStr === 'admin') && currentUrl.includes('admin')) {
           router.navigate(['/admin-portal/login'], { replaceUrl: true });
         } else {
-          // Students and Teachers ALWAYS return to the student/teacher login page (/login)
           router.navigate(['/login'], { replaceUrl: true });
         }
       }

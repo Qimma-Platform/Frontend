@@ -4,7 +4,6 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { HttpClient, HttpHeaders, HttpClientModule } from '@angular/common/http';
 import { LanguageService } from '../services/language.service';
-// import { jwtDecode } from 'jwt-decode'; // لو كنت بتستخدم مكتبة لفك التوكن، لو مش بتستخدمها هنستخدم الـ ID الوهمي مؤقتاً لحد ما نكلم الباك إند
 
 @Component({
   selector: 'app-quiz-solver',
